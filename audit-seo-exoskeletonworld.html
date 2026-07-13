@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Audit SEO — Exoskeleton World</title>
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2230; --line:#2a3240;
+    --txt:#e6edf3; --muted:#9aa7b4; --teal:#21d4b4; --teal2:#0fa88f;
+    --red:#ff5d5d; --org:#ff9f43; --yel:#ffd44d; --grn:#3ddc84; --blue:#58a6ff;
+    --mono:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6;font-size:16px}
+  a{color:var(--teal)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px 80px}
+  header.hero{background:linear-gradient(135deg,#0b3b34,#0d1117 70%);
+    border-bottom:1px solid var(--line);padding:46px 0 38px;margin-bottom:34px}
+  header.hero .wrap{padding-bottom:0}
+  .eyebrow{color:var(--teal);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+  h1{font-size:38px;margin:.25em 0 .1em;line-height:1.15}
+  h2{font-size:26px;margin:48px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  h3{font-size:19px;margin:30px 0 8px;color:#fff}
+  h4{font-size:16px;margin:18px 0 6px;color:var(--teal)}
+  .sub{color:var(--muted);font-size:15px}
+  .meta-line{color:var(--muted);font-size:14px;margin-top:14px}
+  .meta-line b{color:var(--txt)}
+
+  /* score dashboard */
+  .score-top{display:flex;flex-wrap:wrap;gap:26px;align-items:center;margin-top:26px}
+  .donut{--val:57;width:150px;height:150px;border-radius:50%;flex:0 0 auto;
+    background:conic-gradient(var(--org) calc(var(--val)*1%),#222b36 0);
+    display:grid;place-items:center;position:relative}
+  .donut::after{content:"";position:absolute;inset:14px;background:var(--panel);border-radius:50%}
+  .donut .num{position:relative;z-index:1;text-align:center}
+  .donut .num b{font-size:40px;display:block;line-height:1}
+  .donut .num span{color:var(--muted);font-size:13px}
+  .score-note{flex:1;min-width:260px}
+  .grade{display:inline-block;background:var(--org);color:#0d1117;font-weight:800;
+    border-radius:6px;padding:2px 10px;font-size:14px}
+
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+  th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
+  tbody tr:hover{background:#11161e}
+  .bar{height:8px;border-radius:4px;background:#222b36;overflow:hidden;min-width:90px}
+  .bar i{display:block;height:100%}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .card b{font-size:26px;display:block}
+  .card span{color:var(--muted);font-size:12.5px}
+
+  .pill{display:inline-block;font-size:11.5px;font-weight:700;border-radius:20px;padding:2px 10px;white-space:nowrap}
+  .p-crit{background:rgba(255,93,93,.16);color:var(--red);border:1px solid rgba(255,93,93,.4)}
+  .p-imp{background:rgba(255,159,67,.16);color:var(--org);border:1px solid rgba(255,159,67,.4)}
+  .p-min{background:rgba(255,212,77,.14);color:var(--yel);border:1px solid rgba(255,212,77,.4)}
+  .p-ok{background:rgba(61,220,132,.14);color:var(--grn);border:1px solid rgba(61,220,132,.4)}
+
+  .finding{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--muted);
+    border-radius:8px;padding:16px 18px;margin:16px 0}
+  .finding.crit{border-left-color:var(--red)}
+  .finding.imp{border-left-color:var(--org)}
+  .finding.min{border-left-color:var(--yel)}
+  .finding .ftitle{font-weight:700;font-size:16.5px;margin-bottom:4px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .finding .lbl{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em;margin:10px 0 2px;font-weight:700}
+  .urls{font-family:var(--mono);font-size:12.8px;color:var(--blue);word-break:break-all}
+  .urls li{margin:2px 0}
+  code{font-family:var(--mono);background:#0a0e14;border:1px solid var(--line);border-radius:4px;
+    padding:1px 6px;font-size:13px;color:#ffd9a0}
+  pre{background:#0a0e14;border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow:auto;
+    font-family:var(--mono);font-size:13px;line-height:1.5;color:#d7e0ea}
+  pre .k{color:#7ee2c8}.bad{color:var(--red)}.good{color:var(--grn)}
+  blockquote{margin:8px 0;padding:8px 14px;background:#0a0e14;border-left:3px solid var(--teal2);
+    border-radius:0 6px 6px 0;color:#cdd8e3;font-family:var(--mono);font-size:13px;white-space:pre-wrap}
+  ul.tight{margin:6px 0;padding-left:20px}ul.tight li{margin:3px 0}
+  .toc{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 22px;margin:8px 0 10px}
+  .toc ol{margin:6px 0;padding-left:20px;columns:2;font-size:14.5px}
+  .qw{background:linear-gradient(135deg,#0b2e2a,#161b22);border:1px solid var(--teal2);
+    border-radius:10px;padding:14px 18px;margin:12px 0}
+  .qw b{color:var(--teal)}
+  .legend{font-size:13px;color:var(--muted);margin:6px 0 20px}
+  footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:60px;padding-top:18px}
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:720px){.twocol{grid-template-columns:1fr}.toc ol{columns:1}h1{font-size:30px}}
+  .tag{font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .week{border:1px solid var(--line);border-radius:8px;margin:10px 0;overflow:hidden}
+  .week .wh{background:var(--panel2);padding:8px 14px;font-weight:700}
+  .week ul{margin:8px 0;padding-left:34px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Audit SEO Technique · Complet</div>
+    <h1>exoskeletonworld.com</h1>
+    <p class="sub">Independent exoskeleton reviews &amp; comparisons — full technical, on-page, content, schema &amp; E-E-A-T audit.</p>
+    <p class="meta-line">
+      Date&nbsp;: <b>2026-06-24</b> &nbsp;·&nbsp;
+      Stack&nbsp;: <b>WordPress 7.0 + WooCommerce 10.8.1 + Elementor 3.35.4</b> · thème custom <b>exovia</b> ·
+      <b>aucun plugin SEO</b> · Anubis bot-protection · edge-cache + Brotli ·
+      Pages analysées&nbsp;: <b>40+</b> sur <b>~117</b> URLs du sitemap.
+    </p>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- ============ SCORE ============ -->
+<h2 id="score">1. Score global</h2>
+<div class="score-top">
+  <div class="donut" style="--val:57">
+    <div class="num"><b>57</b><span>/ 100</span></div>
+  </div>
+  <div class="score-note">
+    <p><span class="grade">C — À corriger</span> &nbsp; Fondations techniques solides (HTTPS, redirections, cache, compression, sitemap, robots, images avec alt) <b>mais</b> deux trous majeurs tirent la note vers le bas&nbsp;: <b>zéro donnée structurée (JSON-LD) sur tout le site</b> et un <b>nettoyage de contenu démo / pages dupliquées</b> jamais fait après l'import du template Astra. Aucun de ces deux points n'est difficile à corriger.</p>
+  </div>
+</div>
+
+<table>
+  <thead><tr><th>Catégorie</th><th>Note</th><th style="width:160px">Niveau</th><th>Justification courte</th></tr></thead>
+  <tbody>
+    <tr><td>Technique</td><td><b>65</b>/100</td>
+      <td><div class="bar"><i style="width:65%;background:var(--org)"></i></div></td>
+      <td>HTTPS/redirections/HSTS/Brotli/cache OK ; mais sitemap pollué (démo + transactionnel + doublons), versions exposées, headers sécurité manquants.</td></tr>
+    <tr><td>On-Page</td><td><b>68</b>/100</td>
+      <td><div class="bar"><i style="width:68%;background:var(--org)"></i></div></td>
+      <td>Titles/metas globalement bons ; mais entités HTML non décodées, artefacts de scraping, 1 produit corrompu, double H1, titres trop longs.</td></tr>
+    <tr><td>Contenu</td><td><b>62</b>/100</td>
+      <td><div class="bar"><i style="width:62%;background:var(--org)"></i></div></td>
+      <td>Profondeur correcte (~300-900 mots utiles/page) ; mais contenu démo, doublon produit, résidus polonais/français, pas de sources citées.</td></tr>
+    <tr><td>Schema / Données structurées</td><td><b>12</b>/100</td>
+      <td><div class="bar"><i style="width:12%;background:var(--red)"></i></div></td>
+      <td><b>Aucun JSON-LD nulle part.</b> Pas d'Organization, WebSite, Breadcrumb, Product, Review, FAQ. Aucune éligibilité aux rich results.</td></tr>
+    <tr><td>Maillage interne</td><td><b>80</b>/100</td>
+      <td><div class="bar"><i style="width:80%;background:var(--grn)"></i></div></td>
+      <td>Bon maillage (47-55 liens internes/page) via nav, grilles produits, segments &amp; marques.</td></tr>
+    <tr><td>E-E-A-T</td><td><b>48</b>/100</td>
+      <td><div class="bar"><i style="width:48%;background:var(--org)"></i></div></td>
+      <td>Auteur = « admin », aucune source citée / lien sortant sur des « reviews indépendantes », pas de bio, pas de schema Organization.</td></tr>
+  </tbody>
+</table>
+<p class="legend">Pondération&nbsp;: Technique 20 · On-Page 20 · Contenu 20 · Schema 15 · Maillage 10 · E-E-A-T 15.</p>
+
+<!-- ============ RESUME ============ -->
+<h2 id="resume">2. Résumé exécutif</h2>
+<ol>
+  <li><b>Donnée structurée totalement absente.</b> 0 bloc <code>application/ld+json</code> sur les 17 types de pages testés. Pour un site de <i>reviews &amp; comparatifs</i>, c'est la plus grosse opportunité ratée (étoiles d'avis, fil d'Ariane, sitelinks searchbox, FAQ enrichies). → voir §6.</li>
+  <li><b>Contenu de démo (template Astra) jamais nettoyé et indexable&nbsp;:</b> <code>/product/daily-moisturiser/</code>, <code>/product-category/skin-fresheners/</code>, <code>/page-d-exemple/</code> (page d'exemple WordPress en français). Hors-sujet et dans le sitemap.</li>
+  <li><b>Pages transactionnelles &amp; doublons indexables&nbsp;:</b> <code>/cart/</code>, <code>/checkout/</code>, <code>/my-account/</code> en <code>index,follow</code> + versions dupliquées <code>/shop-2/</code>, <code>/cart-2/</code>, <code>/checkout-2-2/</code>, <code>/my-account-2/</code> (même titre, canonical auto-référent).</li>
+  <li><b>Données produit corrompues / résidus multilingues&nbsp;:</b> 1 produit au nom cassé (<code>/catalog/2385/</code> → titre « Plum&nbsp;"&nbsp;»), nom polonais non traduit (« Przechodzenie osobiste »), marque « Narciarstwo » (= ski en polonais), entités HTML (<code>&amp;#039;</code>, <code>&amp;quot;</code>) dans plusieurs meta descriptions.</li>
+  <li><b>Aucun Open Graph / Twitter Card sur tout le site</b> → les partages sociaux n'affichent ni titre, ni description, ni image.</li>
+</ol>
+
+<!-- ============ TABLE PRIORITES ============ -->
+<h2 id="prio">3. Tableau des problèmes par priorité</h2>
+<table>
+  <thead><tr><th style="width:42px">#</th><th style="width:92px">Priorité</th><th>Problème</th><th style="width:150px">Pages</th><th style="width:120px">Impact</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td><span class="pill p-crit">Critique</span></td><td>Zéro donnée structurée JSON-LD</td><td>Tout le site</td><td>Rich results perdus</td></tr>
+    <tr><td>2</td><td><span class="pill p-crit">Critique</span></td><td>Contenu démo Astra indexé (Daily Moisturiser, Skin Fresheners, Page d'exemple)</td><td>3 URLs</td><td>Pertinence / spam</td></tr>
+    <tr><td>3</td><td><span class="pill p-crit">Critique</span></td><td>Pages transactionnelles + doublons indexables (cart/checkout/account/shop-2…)</td><td>7 URLs</td><td>Budget crawl / doublons</td></tr>
+    <tr><td>4</td><td><span class="pill p-crit">Critique</span></td><td>Produit corrompu — nom = un guillemet « " »</td><td>/catalog/2385/</td><td>Page inutile indexée</td></tr>
+    <tr><td>5</td><td><span class="pill p-imp">Important</span></td><td>Aucun Open Graph / Twitter Card</td><td>Tout le site</td><td>Partages sociaux cassés</td></tr>
+    <tr><td>6</td><td><span class="pill p-imp">Important</span></td><td>Entités HTML non décodées dans les meta descriptions</td><td>≥6 produits</td><td>SERP dégradé</td></tr>
+    <tr><td>7</td><td><span class="pill p-imp">Important</span></td><td>Résidus multilingues (polonais/français) dans noms produits, marques, segments</td><td>Plusieurs</td><td>Crédibilité / requêtes</td></tr>
+    <tr><td>8</td><td><span class="pill p-imp">Important</span></td><td>Produit dupliqué (mojo / mojo-2, contenu identique)</td><td>2 URLs</td><td>Duplicate content</td></tr>
+    <tr><td>9</td><td><span class="pill p-imp">Important</span></td><td>Pages marques sans meta description (34 marques)</td><td>/brand/*</td><td>CTR / qualité</td></tr>
+    <tr><td>10</td><td><span class="pill p-imp">Important</span></td><td>Archive auteur « admin » indexable — faible E-E-A-T</td><td>/author/admin/</td><td>E-E-A-T</td></tr>
+    <tr><td>11</td><td><span class="pill p-imp">Important</span></td><td>Aucun lien/source sortant sur des « reviews indépendantes »</td><td>Produits</td><td>E-E-A-T</td></tr>
+    <tr><td>12</td><td><span class="pill p-imp">Important</span></td><td>Artefacts d'espacement dans noms/H1 (« Exo- S », « C- Brace »…)</td><td>Plusieurs produits</td><td>Qualité perçue</td></tr>
+    <tr><td>13</td><td><span class="pill p-min">Mineur</span></td><td>Slugs faibles / non-ASCII (2385, %cf%80-pi, w, 095262…)</td><td>≥6 produits</td><td>Lisibilité URL</td></tr>
+    <tr><td>14</td><td><span class="pill p-min">Mineur</span></td><td>Double H1 sur la page About</td><td>/about/</td><td>Sémantique Hn</td></tr>
+    <tr><td>15</td><td><span class="pill p-min">Mineur</span></td><td>Versions logicielles exposées (WP 7.0, Woo 10.8.1, Elementor 3.35.4)</td><td>Tout le site</td><td>Info-leak</td></tr>
+    <tr><td>16</td><td><span class="pill p-min">Mineur</span></td><td>Titres &gt; 60 car. (marques/segments, jusqu'à 71)</td><td>~37 URLs</td><td>Troncature SERP</td></tr>
+    <tr><td>17</td><td><span class="pill p-min">Mineur</span></td><td>Headers sécurité manquants (X-Content-Type-Options, X-Frame-Options, Referrer-Policy, CSP)</td><td>Tout le site</td><td>Sécurité</td></tr>
+  </tbody>
+</table>
+
+<div class="toc">
+  <b>Sommaire détaillé</b>
+  <ol>
+    <li><a href="#tech">Audit technique</a></li>
+    <li><a href="#onpage">Audit on-page &amp; contenu</a></li>
+    <li><a href="#schema">Schema / JSON-LD prêt à coller</a></li>
+    <li><a href="#kw">Opportunités mots-clés &amp; contenu</a></li>
+    <li><a href="#qw">Quick wins (&lt; 30 min)</a></li>
+    <li><a href="#plan">Plan d'action 30 jours</a></li>
+    <li><a href="#annexe">Annexe : données brutes</a></li>
+  </ol>
+</div>
+
+<!-- ============ TECHNIQUE ============ -->
+<h2 id="tech">4. Audit technique</h2>
+
+<h3>Ce qui est bon (à conserver) <span class="pill p-ok">OK</span></h3>
+<ul class="tight">
+  <li><b>Redirections propres&nbsp;:</b> <code>http→https</code> (1 saut), <code>www→non-www</code> (1 saut), <code>http+www→https non-www</code> (2 sauts), trailing-slash ajouté. Aucune chaîne cassée.</li>
+  <li><b>HSTS actif&nbsp;:</b> <code>Strict-Transport-Security: max-age=15552000; includeSubDomains</code> (pas de <code>preload</code>).</li>
+  <li><b>Compression Brotli&nbsp;:</b> homepage 93 189 o → 18 198 o (<code>Content-Encoding: br</code>).</li>
+  <li><b>Sitemap natif WordPress</b> présent (<code>/wp-sitemap.xml</code>) et déclaré dans robots.txt.</li>
+  <li><b>Canonical auto-référent</b> présent sur toutes les pages testées.</li>
+  <li><b>robots meta correct</b> sur le contenu&nbsp;: <code>index, follow, max-image-preview:large</code>.</li>
+  <li><b>Images avec attribut alt</b> partout (0 image sans alt sur l'échantillon ; 1 seul <code>alt=""</code> décoratif en home).</li>
+  <li><b>Favicon complet</b> (SVG + PNG 32/192/512 + apple-touch-icon).</li>
+</ul>
+
+<div class="finding crit">
+  <div class="ftitle"><span class="pill p-crit">Critique #3</span> Pages transactionnelles &amp; doublons en <code>index,follow</code></div>
+  <p>Les pages panier/commande/compte sont indexables, et l'import Astra a créé des <b>versions dupliquées</b> (suffixe <code>-2</code>) avec le même contenu et un canonical auto-référent (donc non dédupliquées par Google).</p>
+  <div class="lbl">URLs concernées (preuves)</div>
+  <ul class="urls">
+    <li>/cart/ → <code>robots: index, follow</code></li>
+    <li>/checkout/ → <code>robots: index, follow</code></li>
+    <li>/my-account/ → <code>robots: index, follow</code></li>
+    <li>/shop/ &amp; /shop-2/ → titre IDENTIQUE « Shop – Exoskeleton World », canonicals distincts <code>/shop/</code> et <code>/shop-2/</code> (doublon)</li>
+    <li>/my-account/ &amp; /my-account-2/ → canonicals distincts</li>
+    <li>/cart-2/ et /checkout-2-2/ (ce dernier renvoie un 302)</li>
+    <li>/my-account-2/ → directive robots <b>contradictoire</b>&nbsp;: <code>max-image-preview:large, noindex, follow, index, …</code> (contient à la fois <span class="bad">noindex ET index</span>)</li>
+  </ul>
+  <div class="lbl">Correction</div>
+  <ul class="tight">
+    <li>Supprimer les 4 pages doublons <code>-2</code> (shop-2, cart-2, checkout-2-2, my-account-2) et poser une redirection 301 vers l'originale.</li>
+    <li>Passer <code>/cart/</code>, <code>/checkout/</code>, <code>/my-account/</code> en <b>noindex</b> et les exclure du sitemap (filtre <code>wp_sitemaps_post_types</code> / réglage WooCommerce).</li>
+  </ul>
+</div>
+
+<div class="finding crit">
+  <div class="ftitle"><span class="pill p-crit">Critique #2</span> Contenu de démo (template Astra) indexé</div>
+  <p>Vestiges de l'import <i>Astra Starter Templates</i> + WooCommerce, hors-sujet pour un site d'exosquelettes, et présents dans le sitemap.</p>
+  <div class="lbl">URLs concernées</div>
+  <ul class="urls">
+    <li>/product/daily-moisturiser/ → <code>&lt;title&gt;Daily Moisturiser – Exoskeleton World&lt;/title&gt;</code>, <code>index,follow</code></li>
+    <li>/product-category/skin-fresheners/ → <code>&lt;title&gt;Skin Fresheners – Exoskeleton World&lt;/title&gt;</code>, <code>index,follow</code></li>
+    <li>/page-d-exemple/ → page d'exemple WordPress <b>en français</b> (voir extrait ci-dessous)</li>
+  </ul>
+  <div class="lbl">Contenu exact relevé sur /page-d-exemple/</div>
+  <blockquote>Title : Page d'exemple &#8211; Exoskeleton World
+Meta : « Ceci est une page d'exemple. C'est différent d'un article de blog parce qu'elle restera au même endroit et apparaîtra dans la navigation de votre site (dans la plupart des thèmes).… »</blockquote>
+  <div class="lbl">Correction</div>
+  <p>Supprimer définitivement les 3 contenus (corbeille → vidée) + la catégorie produit démo. Si WooCommerce n'est pas utilisé pour vendre (1 seul produit, démo), envisager de le <b>désactiver</b> (supprime aussi cart/checkout/shop et le tag generator).</p>
+</div>
+
+<div class="finding crit">
+  <div class="ftitle"><span class="pill p-crit">Critique #4</span> Produit corrompu <code>/catalog/2385/</code></div>
+  <p>La fiche existe, est indexable et dans le sitemap, mais son nom est cassé&nbsp;:</p>
+  <blockquote>Title : <span class="bad">Plum "</span> Review | Exoskeleton World
+H1   : <span class="bad">"</span>   (un simple guillemet courbe, aucun nom)</blockquote>
+  <p>Le slug <code>2385</code> est un ID numérique sans mot-clé. La marque associée (« Plum ») existe aussi (<code>/brand/plum/</code>). À corriger&nbsp;: renommer le produit (ex. « HMT Plum »), réécrire le slug en <code>/catalog/hmt-plum/</code> avec 301, ou supprimer si la fiche n'a pas de contenu réel.</p>
+</div>
+
+<div class="finding min">
+  <div class="ftitle"><span class="pill p-min">Mineur #15</span> Versions logicielles exposées</div>
+  <blockquote>&lt;meta name="generator" content="WordPress 7.0"&gt;
+&lt;meta name="generator" content="WooCommerce 10.8.1"&gt;
+&lt;meta name="generator" content="Elementor 3.35.4; …"&gt;</blockquote>
+  <p>Retirer les balises generator (<code>remove_action('wp_head','wp_generator')</code> + filtres Woo/Elementor) pour ne pas annoncer les versions exactes aux scanners de vulnérabilités.</p>
+</div>
+
+<div class="finding min">
+  <div class="ftitle"><span class="pill p-min">Mineur #17</span> Headers de sécurité manquants</div>
+  <p>Présents&nbsp;: HSTS, Permissions-Policy (limitée), Vary. <b>Absents</b>&nbsp;: <code>X-Content-Type-Options: nosniff</code>, <code>X-Frame-Options: SAMEORIGIN</code>, <code>Referrer-Policy</code>, <code>Content-Security-Policy</code>. Réponse en <b>HTTP/1.1</b> (HTTP/3 annoncé via <code>Alt-Svc</code> mais non servi en principal). Ajouter les 3 premiers headers (gain rapide, faible risque).</p>
+</div>
+
+<!-- ============ ON-PAGE ============ -->
+<h2 id="onpage">5. Audit on-page &amp; contenu</h2>
+
+<div class="finding imp">
+  <div class="ftitle"><span class="pill p-imp">Important #5</span> Aucun Open Graph / Twitter Card</div>
+  <p>0 balise <code>og:*</code> et 0 balise <code>twitter:*</code> sur l'ensemble des pages testées (homepage, pages, produits, segments, marques). Conséquence&nbsp;: un partage sur LinkedIn/Facebook/WhatsApp/X n'affiche ni titre, ni description, ni image. Comme il n'y a <b>aucun plugin SEO</b>, rien ne les génère.</p>
+  <div class="lbl">Correction</div>
+  <p>Ajouter un bloc OG/Twitter dans <code>&lt;head&gt;</code> du thème exovia (code prêt en §6.6), ou installer un plugin SEO (RankMath/Yoast) qui gère OG + schema d'un coup.</p>
+</div>
+
+<div class="finding imp">
+  <div class="ftitle"><span class="pill p-imp">Important #6</span> Entités HTML non décodées dans les meta descriptions</div>
+  <p>Plusieurs <code>meta description</code> contiennent des entités brutes au lieu des caractères&nbsp;:</p>
+  <div class="lbl">Exemples exacts (texte copié tel quel)</div>
+  <ul class="urls">
+    <li>/catalog/2385/ → « …If you<span class="bad">&amp;#039;</span>re concerned, that<span class="bad">&amp;#039;</span>s a good idea. The HMT Plum… »</li>
+    <li>/catalog/eksonr/ → « …And that<span class="bad">&amp;#039;</span>s not all<span class="bad">-it</span><span class="bad">&amp;#039;</span>s also FDA-approved… » (entités + espace manquant « all-it's »)</li>
+    <li>/catalog/x1-carbon-pro/ → « …This <span class="bad">&amp;quot;</span>consumer-grade<span class="bad">&amp;quot;</span> model features… »</li>
+    <li>/catalog/mojo/ &amp; /catalog/mojo-2/ → « …For the military, there<span class="bad">&amp;#039;</span>s the Hulc by Lockheed Martin… »</li>
+    <li>/catalog/%cf%80-pi/ → « If you<span class="bad">&amp;#039;</span>re looking for a <span class="bad">for</span> sports… » (entité + faute « a for sports »)</li>
+  </ul>
+  <div class="lbl">Correction</div>
+  <p>Décoder les entités à la génération de la meta (<code>html_entity_decode()</code> côté thème) puis ré-encoder uniquement les guillemets de l'attribut. Réécrire&nbsp;: <code>If you're concerned, that's a good idea.</code> / <code>This "consumer-grade" model…</code></p>
+</div>
+
+<div class="finding imp">
+  <div class="ftitle"><span class="pill p-imp">Important #7</span> Résidus multilingues (polonais / français)</div>
+  <p>Le site est en anglais (<code>lang="en-US"</code>), mais des données issues de la source polonaise/française (moj-egzoszkielet.pl) n'ont pas été traduites.</p>
+  <div class="lbl">Exemples exacts</div>
+  <ul class="urls">
+    <li><b>Produit</b> /catalog/przechodzenie-osobiste-6-0/ → nom « ReWalk <span class="bad">Przechodzenie osobiste</span> 6.0 » (polonais = « marche personnelle »). Devrait être « ReWalk Personal 6.0 », slug <code>/catalog/rewalk-personal-6-0/</code>.</li>
+    <li><b>Marque</b> /brand/<span class="bad">narciarstwo</span>/ → titre « Narciarstwo Exoskeletons… » (polonais = « ski »). Ce n'est pas une marque → à supprimer/fusionner.</li>
+    <li><b>Segments</b>&nbsp;: « Exoskeletons for <span class="bad">Particulier</span> » (FR) et « Exoskeletons for <span class="bad">Santé</span> » (FR). Termes de taxonomie non traduits → renommer en « Personal / Everyday » et « Medical / Health ».</li>
+  </ul>
+</div>
+
+<div class="finding imp">
+  <div class="ftitle"><span class="pill p-imp">Important #8</span> Produit dupliqué — mojo / mojo-2</div>
+  <blockquote>/catalog/mojo/    → Title « Marine Mojo Review | Exoskeleton World »
+/catalog/mojo-2/  → Title « Marine Mojo Review | Exoskeleton World »  (IDENTIQUE)
+Meta identique : « Designed for sailors, the Marine Mojo is the only designed and marketed for use in a maritime environment… »</blockquote>
+  <p>Deux URLs, même titre, même description → duplicate content. Supprimer <code>/catalog/mojo-2/</code> et 301 vers <code>/catalog/mojo/</code>. (Noter aussi la phrase bancale « the only designed and marketed » → « the only one designed and marketed ».)</p>
+</div>
+
+<div class="finding imp">
+  <div class="ftitle"><span class="pill p-imp">Important #9</span> Pages marques sans meta description</div>
+  <p>Sur 3 marques testées (échantillon représentatif des 34), la <code>meta description</code> est <b>vide</b>&nbsp;:</p>
+  <ul class="urls">
+    <li>/brand/ottobock/ → meta description = <span class="bad">(vide)</span>, title 66 car.</li>
+    <li>/brand/angel/ → meta description = <span class="bad">(vide)</span></li>
+    <li>/brand/narciarstwo/ → meta description = <span class="bad">(vide)</span></li>
+  </ul>
+  <p>Pattern uniforme ⇒ les 34 pages <code>/brand/*</code> sont probablement toutes concernées. Ajouter une description de taxonomie (modèle&nbsp;: « Reviews and comparisons of {Brand} exoskeletons — specs, prices, use cases and how they stack up against rivals. »).</p>
+  <p class="tag">Doublon de marque à fusionner&nbsp;: /brand/angel/ et /brand/angel-robotics/.</p>
+</div>
+
+<div class="finding imp">
+  <div class="ftitle"><span class="pill p-imp">Important #10 &amp; #11</span> E-E-A-T : auteur « admin » + zéro source citée</div>
+  <ul class="tight">
+    <li><b>/author/admin/</b> est indexable (<code>index,follow</code>) ; l'archive auteur affiche « exoskeleton world » lié au compte <code>admin</code>. Le sitemap <code>wp-sitemap-users-1.xml</code> l'expose. Pour des « reviews indépendantes », l'absence d'auteur réel identifié nuit à la confiance.</li>
+    <li>Les fiches produit <b>ne contiennent aucun lien sortant</b> (0 lien externe sur l'échantillon) — donc aucune source citée (fabricant, étude, fiche technique), et la question <code>rel="sponsored"/"nofollow"</code> ne se pose même pas faute de liens.</li>
+  </ul>
+  <div class="lbl">Correction</div>
+  <ul class="tight">
+    <li>Créer un vrai profil auteur (nom + bio + qualification), passer l'archive en noindex tant qu'il n'y a qu'un auteur, retirer les users du sitemap (<code>add_filter('wp_sitemaps_add_provider', …)</code>).</li>
+    <li>Sur chaque review&nbsp;: ajouter 1-2 liens vers la page officielle du fabricant et/ou une source technique (avec <code>rel="nofollow"</code> si non éditorial).</li>
+  </ul>
+</div>
+
+<div class="finding min">
+  <div class="ftitle"><span class="pill p-min">Mineur #12 &amp; #14</span> Artefacts d'espacement &amp; double H1</div>
+  <div class="lbl">Noms/H1 avec espace parasite (scraping)</div>
+  <ul class="urls">
+    <li>/catalog/exo-s/ → H1 « <span class="bad">Exo- S</span> » (devrait être « Hilti EXO-S »)</li>
+    <li>/catalog/c-brace-ottobock/ → « <span class="bad">C- Brace</span> Ottobock »</li>
+    <li>/catalog/095262-bb-01/ → « MAFELL 095262 <span class="bad">BB- 01</span> »</li>
+    <li>/catalog/18-basic-exoactive-578031/ → « <span class="bad">18- Basic</span> ExoActive 578031 »</li>
+    <li>/catalog/w/ → « Japet <span class="bad">W +</span> »</li>
+  </ul>
+  <div class="lbl">Double H1 — /about/</div>
+  <blockquote>H1 #1 : About
+H1 #2 : About   (deux &lt;h1&gt; identiques sur la même page)</blockquote>
+  <p>Un seul H1 par page&nbsp;: garder le titre de page, repasser le H1 dupliqué (probablement un widget Elementor d'en-tête) en H2 ou en balise non-titre.</p>
+</div>
+
+<div class="finding min">
+  <div class="ftitle"><span class="pill p-min">Mineur #13 &amp; #16</span> Slugs faibles &amp; titres trop longs</div>
+  <div class="lbl">Slugs sans mot-clé / non-ASCII</div>
+  <ul class="urls">
+    <li>/catalog/2385/ , /catalog/095262-bb-01/ , /catalog/18-basic-exoactive-578031/ , /catalog/w/</li>
+    <li>/catalog/<span class="bad">%cf%80</span>-pi/ et /catalog/<span class="bad">%cf%80</span>-plus/ → caractère grec π encodé dans l'URL (Vigx π / Pi). Préférer <code>/catalog/vigx-pi/</code>, <code>/catalog/vigx-pi-plus/</code> + 301.</li>
+  </ul>
+  <div class="lbl">Titres &gt; 60 caractères (troncature SERP)</div>
+  <ul class="urls">
+    <li>71 — « Exoskeletons for Particulier — Everyday &amp; outdoor | Exoskeleton World »</li>
+    <li>69 — « Narciarstwo Exoskeletons — Reviews &amp; Comparison | Exoskeleton World »</li>
+    <li>66 — « Ottobock Exoskeletons — Reviews &amp; Comparison | Exoskeleton World »</li>
+    <li>65 — « Exoskeletons for Pro — Workplace &amp; industry | Exoskeleton World »</li>
+  </ul>
+  <p>Raccourcir le suffixe sur ces gabarits (ex. retirer « | Exoskeleton World » sur les taxonomies, ou abréger).</p>
+</div>
+
+<!-- ============ SCHEMA ============ -->
+<h2 id="schema">6. Schema / JSON-LD prêt à coller</h2>
+<p>Le site n'a <b>aucune</b> donnée structurée. Voici les blocs à implémenter (dans le thème exovia ou via un plugin SEO). Chaque bloc va dans <code>&lt;script type="application/ld+json"&gt;…&lt;/script&gt;</code> dans le <code>&lt;head&gt;</code>.</p>
+
+<h4>6.1 — Organization (toutes pages, ou homepage)</h4>
+<pre>&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Exoskeleton World",
+  "url": "https://exoskeletonworld.com/",
+  "logo": "https://exoskeletonworld.com/wp-content/uploads/2026/06/exoskeleton-world-icon-300x300.png",
+  "description": "Independent exoskeleton reviews and side-by-side comparisons for work, everyday life and rehabilitation.",
+  "sameAs": []
+}
+&lt;/script&gt;</pre>
+
+<h4>6.2 — WebSite + Sitelinks Searchbox (homepage)</h4>
+<pre>&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Exoskeleton World",
+  "url": "https://exoskeletonworld.com/",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://exoskeletonworld.com/?s={search_term_string}"
+    },
+    "query-input": "required name=search_term_string"
+  }
+}
+&lt;/script&gt;</pre>
+
+<h4>6.3 — BreadcrumbList (chaque fiche produit /catalog/*)</h4>
+<p>Utiliser l'URL <b>réelle</b> de la fiche (<code>/catalog/&lt;slug&gt;/</code>), pas un <code>?page_id=</code>.</p>
+<pre>&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://exoskeletonworld.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Catalog", "item": "https://exoskeletonworld.com/shop/" },
+    { "@type": "ListItem", "position": 3, "name": "Hilti EXO-S", "item": "https://exoskeletonworld.com/catalog/exo-s/" }
+  ]
+}
+&lt;/script&gt;</pre>
+
+<h4>6.4 — Product + Review + AggregateRating (fiche produit)</h4>
+<p>Coeur de la stratégie « reviews »&nbsp;: rend la page éligible aux <b>étoiles</b> dans les SERP. Adapter les champs réels.</p>
+<pre>&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Hilti EXO-S",
+  "image": "https://exoskeletonworld.com/wp-content/uploads/.../hilti-exo-s.jpg",
+  "description": "Passive, portable shoulder exoskeleton that reduces shoulder and neck fatigue for construction workers.",
+  "brand": { "@type": "Brand", "name": "Hilti" },
+  "review": {
+    "@type": "Review",
+    "author": { "@type": "Person", "name": "REAL_AUTHOR_NAME" },
+    "datePublished": "2026-06-01",
+    "reviewBody": "Short summary of the hands-on review...",
+    "reviewRating": { "@type": "Rating", "ratingValue": "4.5", "bestRating": "5" }
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.5",
+    "reviewCount": "1",
+    "bestRating": "5"
+  }
+}
+&lt;/script&gt;</pre>
+<p class="tag">⚠ N'utiliser <code>aggregateRating</code> que si une vraie note existe (sinon risque d'action manuelle « structured data »).</p>
+
+<h4>6.5 — FAQPage (homepage — la FAQ existe déjà visuellement)</h4>
+<p>La homepage a un bloc « Frequently asked questions » (H2 détecté) mais <b>aucun FAQPage schema</b>. Ajouter&nbsp;:</p>
+<pre>&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is an exoskeleton?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A wearable device that supports the body to reduce physical strain..." }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does an exoskeleton cost?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Prices range from a few hundred to tens of thousands depending on type..." }
+    }
+  ]
+}
+&lt;/script&gt;</pre>
+
+<h4>6.6 — Open Graph / Twitter (à mettre dans &lt;head&gt; du thème)</h4>
+<pre>&lt;meta property="og:type" content="website"&gt;
+&lt;meta property="og:site_name" content="Exoskeleton World"&gt;
+&lt;meta property="og:title" content="&lt;?php echo esc_attr(wp_get_document_title()); ?&gt;"&gt;
+&lt;meta property="og:description" content="&lt;?php echo esc_attr( get_the_excerpt() ?: get_bloginfo('description') ); ?&gt;"&gt;
+&lt;meta property="og:url" content="&lt;?php echo esc_url( home_url( add_query_arg(null,null) ) ); ?&gt;"&gt;
+&lt;meta property="og:image" content="&lt;?php echo esc_url( get_the_post_thumbnail_url(null,'large') ?: 'https://exoskeletonworld.com/wp-content/themes/exovia/assets/og-default.jpg' ); ?&gt;"&gt;
+&lt;meta property="og:locale" content="en_US"&gt;
+&lt;meta name="twitter:card" content="summary_large_image"&gt;</pre>
+
+<!-- ============ KEYWORDS ============ -->
+<h2 id="kw">7. Opportunités mots-clés &amp; contenu</h2>
+<h3>20 mots-clés prioritaires</h3>
+<table>
+  <thead><tr><th>#</th><th>Mot-clé</th><th>Intention</th><th>Volume est.</th><th>Page existante</th><th>Action</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>industrial exoskeleton</td><td>Commercial</td><td>Élevé</td><td>/segment/pro/</td><td>Optimiser</td></tr>
+    <tr><td>2</td><td>back support exoskeleton</td><td>Commercial</td><td>Élevé</td><td>aucune</td><td>Créer catégorie</td></tr>
+    <tr><td>3</td><td>exoskeleton for back pain</td><td>Info/Commercial</td><td>Élevé</td><td>aucune</td><td>Créer article</td></tr>
+    <tr><td>4</td><td>best exoskeleton for warehouse workers</td><td>Commercial</td><td>Moyen</td><td>/segment/pro/</td><td>Enrichir</td></tr>
+    <tr><td>5</td><td>passive vs active exoskeleton</td><td>Comparatif</td><td>Moyen</td><td>aucune</td><td>Créer article</td></tr>
+    <tr><td>6</td><td>how much does an exoskeleton cost</td><td>Informationnel</td><td>Élevé</td><td>aucune</td><td>Créer article</td></tr>
+    <tr><td>7</td><td>medical exoskeleton for rehabilitation</td><td>Commercial</td><td>Élevé</td><td>/segment/sante/</td><td>Optimiser (renommer)</td></tr>
+    <tr><td>8</td><td>shoulder exoskeleton</td><td>Commercial</td><td>Moyen</td><td>partiel (Hilti)</td><td>Créer catégorie</td></tr>
+    <tr><td>9</td><td>Hilti EXO-S review</td><td>Transactionnel</td><td>Moyen</td><td>/catalog/exo-s/</td><td>Optimiser (fix nom)</td></tr>
+    <tr><td>10</td><td>Cyberdyne HAL price</td><td>Transactionnel</td><td>Moyen</td><td>/catalog/hal-lumbar/</td><td>Enrichir prix</td></tr>
+    <tr><td>11</td><td>best exoskeleton 2026</td><td>Commercial</td><td>Élevé</td><td>aucune</td><td>Créer roundup</td></tr>
+    <tr><td>12</td><td>exoskeleton brands</td><td>Commercial</td><td>Moyen</td><td>/brand/ (archive)</td><td>Optimiser + descriptions</td></tr>
+    <tr><td>13</td><td>lower limb exoskeleton</td><td>Commercial</td><td>Moyen</td><td>aucune</td><td>Créer catégorie</td></tr>
+    <tr><td>14</td><td>construction exoskeleton</td><td>Commercial</td><td>Moyen-élevé</td><td>/segment/pro/</td><td>Enrichir</td></tr>
+    <tr><td>15</td><td>ReWalk Personal 6.0</td><td>Transactionnel</td><td>Moyen</td><td>/catalog/przechodzenie…/</td><td>Renommer + optimiser</td></tr>
+    <tr><td>16</td><td>exoskeleton for elderly / mobility</td><td>Commercial</td><td>Moyen</td><td>aucune</td><td>Créer article</td></tr>
+    <tr><td>17</td><td>exoskeleton suit for lifting</td><td>Commercial</td><td>Moyen</td><td>aucune</td><td>Créer article</td></tr>
+    <tr><td>18</td><td>are exoskeletons worth it</td><td>Informationnel</td><td>Moyen</td><td>aucune</td><td>Créer article</td></tr>
+    <tr><td>19</td><td>wearable robot exoskeleton</td><td>Informationnel</td><td>Moyen</td><td>aucune</td><td>Créer article</td></tr>
+    <tr><td>20</td><td>exoskeleton for sciatica / herniated disc</td><td>Info/Commercial</td><td>Moyen</td><td>aucune</td><td>Créer article</td></tr>
+  </tbody>
+</table>
+
+<h3>10 articles / pages à créer</h3>
+<table>
+  <thead><tr><th>#</th><th>Titre proposé</th><th>Mot-clé cible</th><th>Type</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Passive vs Active Exoskeletons: Which One Do You Actually Need?</td><td>passive vs active exoskeleton</td><td>Comparatif</td></tr>
+    <tr><td>2</td><td>How Much Does an Exoskeleton Cost in 2026? (Full Price Breakdown)</td><td>exoskeleton cost</td><td>Informationnel</td></tr>
+    <tr><td>3</td><td>Best Exoskeletons for Back Pain &amp; Lower-Back Support</td><td>exoskeleton for back pain</td><td>Roundup commercial</td></tr>
+    <tr><td>4</td><td>Best Industrial Exoskeletons for Warehouse &amp; Construction</td><td>industrial exoskeleton</td><td>Roundup</td></tr>
+    <tr><td>5</td><td>Exoskeletons for Rehabilitation: A Complete 2026 Guide</td><td>medical exoskeleton rehabilitation</td><td>Pilier informationnel</td></tr>
+    <tr><td>6</td><td>Hilti EXO-S vs Hilti EXO-01: Which Shoulder Exoskeleton Wins?</td><td>hilti exo-s vs exo-01</td><td>X vs Y</td></tr>
+    <tr><td>7</td><td>Cyberdyne HAL vs ReWalk: Medical Exoskeletons Compared</td><td>cyberdyne hal vs rewalk</td><td>X vs Y</td></tr>
+    <tr><td>8</td><td>Do Exoskeletons Actually Reduce Workplace Injuries? (What the Data Says)</td><td>exoskeleton workplace injuries</td><td>Informationnel / E-E-A-T</td></tr>
+    <tr><td>9</td><td>Exoskeleton Buying Guide: 7 Things to Check Before You Buy</td><td>exoskeleton buying guide</td><td>Informationnel</td></tr>
+    <tr><td>10</td><td>Best Consumer Exoskeletons for Hiking &amp; Everyday Use</td><td>consumer exoskeleton hiking</td><td>Roundup (segment particulier)</td></tr>
+  </tbody>
+</table>
+
+<h3>FAQ à ajouter (par gabarit de page)</h3>
+<ul class="tight">
+  <li><b>Chaque fiche produit</b>&nbsp;: « How much does the {model} cost? » · « Is the {model} passive or active? » · « Who is the {model} best for? » · « What's the weight and battery life? » → + FAQPage schema (§6.5).</li>
+  <li><b>Pages segment</b>&nbsp;: « What's the best exoskeleton for {use case}? » · « How do I choose between brands? »</li>
+  <li><b>Pages marque</b>&nbsp;: « Which {Brand} exoskeleton should I buy? » · « Is {Brand} better than {competitor}? »</li>
+</ul>
+
+<!-- ============ QUICK WINS ============ -->
+<h2 id="qw">8. Quick wins (&lt; 30 min chacun)</h2>
+<div class="qw"><b>QW1 — Supprimer le contenu démo (5 min).</b> Corbeille → vider&nbsp;: <i>Daily Moisturiser</i> (produit), <i>Skin Fresheners</i> (catégorie produit), <i>Page d'exemple</i> (page). Vider la corbeille pour un 410/404 propre.</div>
+<div class="qw"><b>QW2 — Supprimer les pages doublons -2 (10 min).</b> Supprimer shop-2 / cart-2 / checkout-2-2 / my-account-2, puis ajouter 4 redirections 301 vers les originales (Elementor → ou un plugin Redirection).</div>
+<div class="qw"><b>QW3 — noindex transactionnel (5 min).</b> WooCommerce ne pose pas le noindex&nbsp;: ajouter cart/checkout/my-account en noindex (réglage thème ou plugin SEO) et les exclure du sitemap.</div>
+<div class="qw"><b>QW4 — Décoder les entités des metas (15 min).</b> Corriger à la main les 6 fiches listées (§5.6)&nbsp;: <code>&amp;#039;</code> → <code>'</code>, <code>&amp;quot;</code> → <code>"</code>.</div>
+<div class="qw"><b>QW5 — Corriger le produit cassé /catalog/2385/ (10 min).</b> Renommer « HMT Plum », slug <code>hmt-plum</code>, 301 depuis l'ancien.</div>
+<div class="qw"><b>QW6 — Descriptions de marques (20 min).</b> Coller un modèle de meta description de taxonomie sur les marques principales (Ottobock, Hilti, Cyberdyne, Ekso Bionics, SuitX…).</div>
+<div class="qw"><b>QW7 — Retirer les balises generator (5 min).</b> <code>remove_action('wp_head','wp_generator');</code> + filtres Woo/Elementor dans <code>functions.php</code>.</div>
+<div class="qw"><b>QW8 — Bloc OG/Twitter (20 min).</b> Coller le snippet §6.6 dans le <code>&lt;head&gt;</code> du thème exovia.</div>
+
+<!-- ============ PLAN ============ -->
+<h2 id="plan">9. Plan d'action 30 jours</h2>
+
+<div class="week"><div class="wh">Semaine 1 — Nettoyage &amp; indexation (impact immédiat)</div>
+<ul>
+  <li>J1 : QW1 + QW2 + QW3 (démo, doublons, noindex transactionnel) → re-soumettre le sitemap dans Search Console.</li>
+  <li>J2 : QW4 + QW5 (entités + produit cassé) ; corriger mojo/mojo-2 (301).</li>
+  <li>J3 : Retirer /author/admin/ et les users du sitemap ; QW7 (generator).</li>
+  <li>J4-5 : Ajouter les headers sécurité (nosniff, X-Frame-Options, Referrer-Policy).</li>
+</ul></div>
+
+<div class="week"><div class="wh">Semaine 2 — Données structurées &amp; social</div>
+<ul>
+  <li>J6-7 : Implémenter Organization + WebSite/SearchAction (§6.1-6.2).</li>
+  <li>J8-9 : BreadcrumbList + Product/Review sur les 62 fiches /catalog/ (§6.3-6.4).</li>
+  <li>J10 : FAQPage homepage (§6.5) + bloc OG/Twitter (QW8). Valider via Rich Results Test.</li>
+</ul></div>
+
+<div class="week"><div class="wh">Semaine 3 — Qualité du contenu existant</div>
+<ul>
+  <li>J11-13 : Corriger les artefacts d'espacement &amp; noms (Exo-S, C-Brace, BB-01, 18-Basic, Japet W+) + slugs faibles (2385, π-pi, w…) avec 301.</li>
+  <li>J14 : Renommer le produit polonais (ReWalk Personal 6.0) ; fusionner/supprimer marques « narciarstwo » et « angel/angel-robotics ».</li>
+  <li>J15 : Renommer segments (Particulier→Personal, Santé→Medical) ; corriger double H1 /about/.</li>
+  <li>J16-17 : Ajouter 1-2 liens sources/fabricant par fiche review (E-E-A-T) ; créer un vrai profil auteur + bio.</li>
+</ul></div>
+
+<div class="week"><div class="wh">Semaine 4 — Nouveau contenu &amp; mots-clés</div>
+<ul>
+  <li>J18-21 : Publier 3 articles prioritaires (Coût des exosquelettes, Passive vs Active, Best for Back Pain).</li>
+  <li>J22-25 : Optimiser /segment/pro/ et /segment/sante/ sur leurs mots-clés cibles + descriptions de marques restantes.</li>
+  <li>J26-28 : 2 comparatifs « X vs Y » (Hilti EXO-S vs EXO-01 ; HAL vs ReWalk).</li>
+  <li>J29-30 : Audit de contrôle (Rich Results, Search Console couverture, vérifier que le démo est désindexé).</li>
+</ul></div>
+
+<!-- ============ ANNEXE ============ -->
+<h2 id="annexe">10. Annexe — données brutes</h2>
+
+<h3>Inventaire du sitemap (~117 URLs)</h3>
+<div class="cards">
+  <div class="card"><b>16</b><span>pages (dont démo &amp; doublons)</span></div>
+  <div class="card"><b>62</b><span>produits CPT /catalog/</span></div>
+  <div class="card"><b>34</b><span>marques /brand/</span></div>
+  <div class="card"><b>3</b><span>segments</span></div>
+  <div class="card"><b>1</b><span>produit Woo (démo)</span></div>
+  <div class="card"><b>1</b><span>cat. produit (démo)</span></div>
+  <div class="card"><b>1</b><span>auteur (admin)</span></div>
+  <div class="card"><b>0</b><span>blocs JSON-LD</span></div>
+</div>
+
+<h3>robots.txt (intégral)</h3>
+<pre>User-agent: *
+Disallow: /wp-content/uploads/wc-logs/
+Disallow: /wp-content/uploads/woocommerce_transient_files/
+Disallow: /wp-content/uploads/woocommerce_uploads/
+Disallow: /*?add-to-cart=
+Disallow: /*?*add-to-cart=
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+
+Sitemap: https://exoskeletonworld.com/wp-sitemap.xml</pre>
+
+<h3>Structure du sitemap</h3>
+<pre>/wp-sitemap.xml (index)
+ ├─ wp-sitemap-posts-page-1.xml ............ 16 URLs
+ ├─ wp-sitemap-posts-product-1.xml ......... 1 URL  (démo)
+ ├─ wp-sitemap-posts-exoskeleton-1.xml ..... 62 URLs (vrai catalogue)
+ ├─ wp-sitemap-taxonomies-product_cat-1.xml  1 URL  (démo)
+ ├─ wp-sitemap-taxonomies-segment-1.xml .... 3 URLs
+ ├─ wp-sitemap-taxonomies-brand-1.xml ...... 34 URLs
+ └─ wp-sitemap-users-1.xml ................. 1 URL  (admin — à retirer)</pre>
+
+<h3>Tests de redirection</h3>
+<table>
+  <thead><tr><th>Entrée</th><th>Destination finale</th><th>Sauts</th><th>Verdict</th></tr></thead>
+  <tbody>
+    <tr><td>http://exoskeletonworld.com/</td><td>https://exoskeletonworld.com/</td><td>1</td><td><span class="pill p-ok">OK</span></td></tr>
+    <tr><td>https://www.exoskeletonworld.com/</td><td>https://exoskeletonworld.com/</td><td>1</td><td><span class="pill p-ok">OK</span></td></tr>
+    <tr><td>http://www.exoskeletonworld.com/</td><td>https://exoskeletonworld.com/</td><td>2</td><td><span class="pill p-ok">OK</span></td></tr>
+    <tr><td>/about (sans slash)</td><td>/about/</td><td>1</td><td><span class="pill p-ok">OK</span></td></tr>
+  </tbody>
+</table>
+
+<h3>Headers HTTP (homepage)</h3>
+<pre>HTTP/1.1 200 OK
+Content-Type: text/html; charset=UTF-8
+Content-Encoding: br            <span class="good">(Brotli ✓)</span>
+Vary: Accept-Encoding
+Strict-Transport-Security: max-age=15552000; includeSubDomains   <span class="good">(HSTS ✓)</span>
+Permissions-Policy: private-state-token-... (limitée)
+Edge-Cache-Engine-Mode: ACTIVE
+X-Cache-Status: MISS
+Alt-Svc: h3=":443"
+X-Anubis-Status: (bot protection active)
+<span class="bad">— absents : X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Content-Security-Policy</span>
+<span class="bad">— exposés : generator WordPress 7.0 / WooCommerce 10.8.1 / Elementor 3.35.4</span></pre>
+
+<h3>Temps de réponse (TTFB, cache MISS)</h3>
+<table>
+  <thead><tr><th>URL</th><th>TTFB</th><th>Total</th><th>Poids</th></tr></thead>
+  <tbody>
+    <tr><td>/</td><td>1.27 s</td><td>1.57 s</td><td>93 KB</td></tr>
+    <tr><td>/about/</td><td>1.06 s</td><td>1.41 s</td><td>82 KB</td></tr>
+    <tr><td>/shop/</td><td>1.53 s</td><td>1.73 s</td><td>60 KB</td></tr>
+    <tr><td>/cart/</td><td>0.89 s</td><td>1.44 s</td><td><span class="bad">204 KB</span></td></tr>
+    <tr><td>/checkout/</td><td>—</td><td>—</td><td><span class="bad">203 KB</span></td></tr>
+  </tbody>
+</table>
+<p class="tag">TTFB ~1-1.5 s sur cache MISS (acceptable, à améliorer via cache HIT). Pages cart/checkout très lourdes (~200 KB) — mais à passer en noindex de toute façon.</p>
+
+<h3>Résumé on-page par type de page</h3>
+<table>
+  <thead><tr><th>Type</th><th>Title</th><th>Meta desc.</th><th>robots</th><th>Canonical</th><th>OG</th><th>Schema</th></tr></thead>
+  <tbody>
+    <tr><td>Homepage</td><td><span class="pill p-ok">OK</span> 56c</td><td><span class="pill p-ok">OK</span> 163c</td><td>index,follow</td><td>self</td><td><span class="pill p-crit">non</span></td><td><span class="pill p-crit">non</span></td></tr>
+    <tr><td>Pages (about/contact…)</td><td><span class="pill p-ok">OK</span></td><td><span class="pill p-ok">OK</span></td><td>index,follow</td><td>self</td><td><span class="pill p-crit">non</span></td><td><span class="pill p-crit">non</span></td></tr>
+    <tr><td>Produits /catalog/</td><td><span class="pill p-imp">artefacts</span></td><td><span class="pill p-imp">entités</span></td><td>index,follow</td><td>self</td><td><span class="pill p-crit">non</span></td><td><span class="pill p-crit">non</span></td></tr>
+    <tr><td>Segments</td><td><span class="pill p-imp">FR non trad.</span></td><td><span class="pill p-ok">OK</span></td><td>index,follow</td><td>self</td><td><span class="pill p-crit">non</span></td><td><span class="pill p-crit">non</span></td></tr>
+    <tr><td>Marques /brand/</td><td><span class="pill p-min">&gt;60c</span></td><td><span class="pill p-crit">vide</span></td><td>index,follow</td><td>self</td><td><span class="pill p-crit">non</span></td><td><span class="pill p-crit">non</span></td></tr>
+    <tr><td>Démo / transactionnel</td><td>—</td><td>—</td><td><span class="pill p-crit">index (à noindex)</span></td><td>self</td><td><span class="pill p-crit">non</span></td><td><span class="pill p-crit">non</span></td></tr>
+  </tbody>
+</table>
+
+<footer>
+  Audit réalisé le 2026-06-24 · Méthode&nbsp;: crawl curl (User-Agent navigateur, contournement Anubis) + extraction grep/sed sur 40+ pages enregistrées localement · 17 types de pages analysés en profondeur.<br>
+  Les notes de volume mots-clés sont des estimations qualitatives (à confirmer avec un outil de volumétrie type Ahrefs/Semrush/Search Console).
+</footer>
+
+</div>
+</body>
+</html>

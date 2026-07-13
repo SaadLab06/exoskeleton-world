@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="image-slot.js"></script>
+<style>
+  :root{--accent:#1457E6;--radius:10px;--radius-lg:18px}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:#F6F7F9;color:#14171C;font-family:'Hanken Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  ::selection{background:#1457E6;color:#fff}
+  @keyframes evDrop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+</style>
+</helmet>
+
+<div style="--accent:{{ accent }};--radius:{{ radius }};--radius-lg:{{ radiusLg }};min-height:100vh;overflow-x:hidden">
+
+  <!-- ===================== STICKY NAV (shared component) ===================== -->
+  <header style="position:sticky;top:0;z-index:60;background:rgba(246,247,249,.82);backdrop-filter:blur(14px);border-bottom:1px solid #E3E6EA">
+    <div style="position:relative;max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,56px);height:66px;display:flex;align-items:center;justify-content:space-between;gap:24px">
+      <a href="#" style="display:flex;align-items:center;gap:10px;text-decoration:none;flex:none">
+        <span style="display:inline-flex;width:26px;height:26px;border-radius:7px;background:var(--accent,#1457E6);align-items:center;justify-content:center">
+          <span style="display:block;width:11px;height:11px;border:2px solid #fff;border-radius:3px;transform:rotate(45deg)"></span>
+        </span>
+        <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;letter-spacing:-.02em;color:#14171C">{{ brandName }}</span>
+      </a>
+
+      <sc-if value="{{ isWide }}" hint-placeholder-val="{{ true }}">
+        <nav style="display:flex;align-items:center;gap:6px">
+          <a href="#" style="text-decoration:none;color:#454D59;font-weight:500;font-size:15px;padding:8px 10px;border-radius:8px" style-hover="color:var(--accent,#1457E6)">Pro</a>
+          <a href="#" style="text-decoration:none;color:#454D59;font-weight:500;font-size:15px;padding:8px 10px;border-radius:8px" style-hover="color:var(--accent,#1457E6)">Particulier</a>
+          <a href="#" style="text-decoration:none;color:#454D59;font-weight:500;font-size:15px;padding:8px 10px;border-radius:8px" style-hover="color:var(--accent,#1457E6)">Santé</a>
+          <span style="width:1px;height:18px;background:#D6DAE0;margin:0 6px"></span>
+          <a href="#" style="text-decoration:none;color:#454D59;font-weight:500;font-size:15px;padding:8px 10px;border-radius:8px" style-hover="color:var(--accent,#1457E6)">Catalog</a>
+          <a href="#" style="text-decoration:none;color:#454D59;font-weight:500;font-size:15px;padding:8px 10px;border-radius:8px" style-hover="color:var(--accent,#1457E6)">Blog</a>
+          <a href="#" style="text-decoration:none;color:#454D59;font-weight:500;font-size:15px;padding:8px 10px;border-radius:8px" style-hover="color:var(--accent,#1457E6)">Contact</a>
+          <a href="#" style="margin-left:10px;display:inline-flex;align-items:center;gap:7px;background:var(--accent,#1457E6);color:#fff;font-weight:600;font-size:15px;line-height:1;padding:11px 17px;border-radius:var(--radius,10px);text-decoration:none" style-hover="background:color-mix(in srgb, var(--accent,#1457E6) 84%, #000)">Browse catalog</a>
+        </nav>
+      </sc-if>
+
+      <sc-if value="{{ isNarrow }}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{ toggleMenu }}" aria-label="Menu" style="display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:42px;height:42px;padding:0 10px;background:#fff;border:1px solid #D6DAE0;border-radius:10px;cursor:pointer">
+          <span style="display:block;height:2px;background:#14171C;border-radius:2px"></span>
+          <span style="display:block;height:2px;background:#14171C;border-radius:2px"></span>
+          <span style="display:block;height:2px;background:#14171C;border-radius:2px"></span>
+        </button>
+      </sc-if>
+    </div>
+
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="background:#fff;border-top:1px solid #E3E6EA;border-bottom:1px solid #E3E6EA;padding:14px clamp(20px,5vw,56px) 22px;display:flex;flex-direction:column;gap:4px;animation:evDrop .18s ease">
+        <a href="#" onClick="{{ closeMenu }}" style="text-decoration:none;color:#14171C;font-weight:600;font-size:17px;padding:12px 6px;border-bottom:1px solid #EEF0F2">Pro</a>
+        <a href="#" onClick="{{ closeMenu }}" style="text-decoration:none;color:#14171C;font-weight:600;font-size:17px;padding:12px 6px;border-bottom:1px solid #EEF0F2">Particulier</a>
+        <a href="#" onClick="{{ closeMenu }}" style="text-decoration:none;color:#14171C;font-weight:600;font-size:17px;padding:12px 6px;border-bottom:1px solid #EEF0F2">Santé</a>
+        <a href="#" onClick="{{ closeMenu }}" style="text-decoration:none;color:#454D59;font-weight:500;font-size:16px;padding:11px 6px">Catalog</a>
+        <a href="#" onClick="{{ closeMenu }}" style="text-decoration:none;color:#454D59;font-weight:500;font-size:16px;padding:11px 6px">Blog</a>
+        <a href="#" onClick="{{ closeMenu }}" style="text-decoration:none;color:#454D59;font-weight:500;font-size:16px;padding:11px 6px">Contact</a>
+        <a href="#" onClick="{{ closeMenu }}" style="margin-top:10px;text-align:center;background:var(--accent,#1457E6);color:#fff;font-weight:600;font-size:16px;padding:14px;border-radius:var(--radius,10px);text-decoration:none">Browse catalog</a>
+      </div>
+    </sc-if>
+  </header>
+
+  <!-- ===================== DIRECTION A LABEL ===================== -->
+  <div style="max-width:1200px;margin:0 auto;padding:clamp(28px,4vw,44px) clamp(20px,5vw,56px) 0;display:flex;align-items:center;gap:16px">
+    <span style="display:inline-flex;width:30px;height:30px;border-radius:8px;background:#14171C;color:#fff;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14px;flex:none">A</span>
+    <span style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#14171C;white-space:nowrap">Direction A — Cinematic full-bleed</span>
+    <span style="flex:1;height:1px;background:#D6DAE0"></span>
+  </div>
+
+  <!-- ===================== HERO A (full-bleed) ===================== -->
+  <section style="position:relative;min-height:clamp(540px,84vh,800px);display:flex;align-items:flex-end;overflow:hidden;background:#0E1218;margin-top:clamp(20px,3vw,32px)">
+    <image-slot id="hero-a" shape="rounded" radius="0" fit="cover" placeholder="Drop hero photo — exoskeleton at work (industrial / construction)" style="position:absolute;inset:0;width:100%;height:100%"></image-slot>
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(8,11,16,.12) 0%, rgba(8,11,16,.28) 42%, rgba(8,11,16,.84) 100%)"></div>
+    <div style="position:relative;width:100%;max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,56px) clamp(40px,6vw,76px)">
+      <div style="font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#8FB6FF;margin-bottom:18px">{{ brandName }} · The independent exoskeleton guide</div>
+      <h1 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(40px,7.2vw,80px);line-height:1.0;letter-spacing:-.025em;color:#fff;margin:0;max-width:15ch">Find the right exoskeleton.</h1>
+      <p style="font-family:'Hanken Grotesk',sans-serif;font-size:clamp(17px,2vw,21px);line-height:1.55;color:rgba(255,255,255,.84);margin:22px 0 0;max-width:52ch">Independent reviews and side-by-side comparisons of exoskeletons from every major maker — so you can choose the right one for work, everyday life, or recovery.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:30px">
+        <a href="#" style="display:inline-flex;align-items:center;gap:9px;background:var(--accent,#1457E6);color:#fff;font-weight:600;font-size:16px;line-height:1;padding:15px 24px;border-radius:var(--radius,10px);text-decoration:none" style-hover="background:color-mix(in srgb, var(--accent,#1457E6) 84%, #000)">Compare exoskeletons <span style="font-size:17px">→</span></a>
+        <a href="#" style="display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.08);color:#fff;font-weight:600;font-size:16px;line-height:1;padding:15px 24px;border:1px solid rgba(255,255,255,.42);border-radius:var(--radius,10px);text-decoration:none;backdrop-filter:blur(4px)" style-hover="background:rgba(255,255,255,.16)">How it works</a>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:clamp(18px,3vw,40px);margin-top:clamp(34px,5vw,52px)">
+        <div><div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(24px,3vw,32px);color:#fff;line-height:1">3 segments</div><div style="color:rgba(255,255,255,.6);font-size:14px;margin-top:4px">Pro · Particulier · Santé</div></div>
+        <span style="width:1px;height:34px;background:rgba(255,255,255,.22)"></span>
+        <div><div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(24px,3vw,32px);color:#fff;line-height:1">40+ models</div><div style="color:rgba(255,255,255,.6);font-size:14px;margin-top:4px">Active &amp; passive</div></div>
+        <span style="width:1px;height:34px;background:rgba(255,255,255,.22)"></span>
+        <div><div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(24px,3vw,32px);color:#fff;line-height:1">12 brands</div><div style="color:rgba(255,255,255,.6);font-size:14px;margin-top:4px">Vetted &amp; supported</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== INTRO A ===================== -->
+  <section style="padding:clamp(56px,8vw,104px) 0">
+    <div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,56px);text-align:center">
+      <div style="font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent,#1457E6);margin-bottom:18px">Human + machine</div>
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(28px,4.2vw,46px);line-height:1.08;letter-spacing:-.02em;color:#14171C;margin:0 auto;max-width:20ch;text-wrap:balance">Wearable support that works <em style="font-style:normal;color:var(--accent,#1457E6)">with</em> the body — not against it.</h2>
+      <p style="font-family:'Hanken Grotesk',sans-serif;font-size:clamp(16px,1.8vw,19px);line-height:1.65;color:#565E6B;margin:22px auto 0;max-width:60ch">An exoskeleton takes load off your muscles and joints so effort goes further. {{ brandName }} is independent — we don't sell them. We test, review and compare models from every major brand, so you can find the right one for lifting on a worksite, moving through your day, or rebuilding strength in recovery.</p>
+    </div>
+  </section>
+
+  <!-- ===================== SEGMENT CARDS A (centerpiece, cinematic) ===================== -->
+  <section style="padding:0 0 clamp(56px,8vw,104px)">
+    <div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,56px)">
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:clamp(24px,3vw,36px)">
+        <div>
+          <div style="font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent,#1457E6);margin-bottom:12px">Three worlds</div>
+          <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(28px,3.6vw,42px);line-height:1.05;letter-spacing:-.02em;color:#14171C;margin:0">Find where you fit</h2>
+        </div>
+        <p style="font-family:'Hanken Grotesk',sans-serif;font-size:16px;line-height:1.55;color:#565E6B;margin:0;max-width:34ch">Start with your world. Each path leads to curated products, guides and support built for it.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:clamp(16px,2vw,22px)">
+        <sc-for list="{{ segments }}" as="s" hint-placeholder-count="3">
+          <a href="#" style="position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(380px,44vw,470px);border-radius:var(--radius-lg,18px);overflow:hidden;text-decoration:none;background:#0E1218">
+            <image-slot id="{{ s.slotA }}" shape="rounded" radius="0" fit="cover" placeholder="{{ s.label }} photo" style="position:absolute;inset:0;width:100%;height:100%"></image-slot>
+            <div style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(8,11,16,0) 30%, rgba(8,11,16,.85) 100%)"></div>
+            <div style="position:relative;padding:clamp(20px,2.4vw,28px)">
+              <div style="font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#8FB6FF;margin-bottom:10px">{{ s.tag }}</div>
+              <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(24px,2.6vw,30px);color:#fff;line-height:1">{{ s.label }}</div>
+              <p style="font-family:'Hanken Grotesk',sans-serif;font-size:15px;line-height:1.5;color:rgba(255,255,255,.82);margin:10px 0 16px;max-width:30ch">{{ s.benefit }}</p>
+              <span style="display:inline-flex;align-items:center;gap:8px;color:#fff;font-weight:600;font-size:15px;border-bottom:2px solid var(--accent,#1457E6);padding-bottom:3px">{{ s.explore }} <span>→</span></span>
+            </div>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== DIRECTION B LABEL ===================== -->
+  <div style="background:#14171C">
+    <div style="max-width:1200px;margin:0 auto;padding:clamp(40px,5vw,64px) clamp(20px,5vw,56px) 0;display:flex;align-items:center;gap:16px">
+      <span style="display:inline-flex;width:30px;height:30px;border-radius:8px;background:var(--accent,#1457E6);color:#fff;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14px;flex:none">B</span>
+      <span style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#fff;white-space:nowrap">Direction B — Clean editorial split</span>
+      <span style="flex:1;height:1px;background:rgba(255,255,255,.2)"></span>
+    </div>
+
+    <!-- ===================== HERO B (split, on dark band) ===================== -->
+    <section style="max-width:1200px;margin:0 auto;padding:clamp(36px,5vw,64px) clamp(20px,5vw,56px) clamp(48px,6vw,80px)">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:clamp(28px,4vw,56px);align-items:center">
+        <div>
+          <div style="font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#8FB6FF;margin-bottom:18px">Catalog · Reviews · Guides</div>
+          <h1 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(36px,5vw,62px);line-height:1.04;letter-spacing:-.025em;color:#fff;margin:0;text-wrap:balance">Every exoskeleton, side by side.</h1>
+          <p style="font-family:'Hanken Grotesk',sans-serif;font-size:clamp(16px,1.7vw,19px);line-height:1.6;color:rgba(255,255,255,.78);margin:22px 0 0;max-width:46ch">Browse 40+ active and passive models across twelve brands. Filter by your world, your body, and your budget — then read our in-depth, independent review of each one.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:30px">
+            <a href="#" style="display:inline-flex;align-items:center;gap:9px;background:var(--accent,#1457E6);color:#fff;font-weight:600;font-size:16px;line-height:1;padding:15px 24px;border-radius:var(--radius,10px);text-decoration:none" style-hover="background:color-mix(in srgb, var(--accent,#1457E6) 84%, #000)">Browse the catalog <span style="font-size:17px">→</span></a>
+            <a href="#" style="display:inline-flex;align-items:center;gap:9px;background:transparent;color:#fff;font-weight:600;font-size:16px;line-height:1;padding:15px 24px;border:1px solid rgba(255,255,255,.42);border-radius:var(--radius,10px);text-decoration:none" style-hover="background:rgba(255,255,255,.1)">Read the latest reviews</a>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:28px">
+            <span style="font-family:'Hanken Grotesk',sans-serif;font-size:13px;font-weight:600;color:rgba(255,255,255,.7);padding:7px 12px;border:1px solid rgba(255,255,255,.2);border-radius:999px">Back &amp; lift</span>
+            <span style="font-family:'Hanken Grotesk',sans-serif;font-size:13px;font-weight:600;color:rgba(255,255,255,.7);padding:7px 12px;border:1px solid rgba(255,255,255,.2);border-radius:999px">Shoulder</span>
+            <span style="font-family:'Hanken Grotesk',sans-serif;font-size:13px;font-weight:600;color:rgba(255,255,255,.7);padding:7px 12px;border:1px solid rgba(255,255,255,.2);border-radius:999px">Lower limb</span>
+            <span style="font-family:'Hanken Grotesk',sans-serif;font-size:13px;font-weight:600;color:rgba(255,255,255,.7);padding:7px 12px;border:1px solid rgba(255,255,255,.2);border-radius:999px">Full body</span>
+          </div>
+        </div>
+        <div style="position:relative">
+          <div style="position:relative;aspect-ratio:4/5;border-radius:var(--radius-lg,18px);overflow:hidden;background:#1B2230">
+            <image-slot id="hero-b" shape="rounded" radius="0" fit="cover" placeholder="Drop hero photo — exoskeleton portrait (studio or outdoor)" style="position:absolute;inset:0;width:100%;height:100%"></image-slot>
+          </div>
+          <div style="position:absolute;left:clamp(-8px,1vw,18px);bottom:18px;background:#fff;border-radius:var(--radius,10px);padding:14px 18px;box-shadow:0 12px 40px rgba(0,0,0,.28);max-width:200px">
+            <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:22px;color:#14171C;line-height:1">−30%</div>
+            <div style="font-family:'Hanken Grotesk',sans-serif;font-size:13px;color:#565E6B;line-height:1.4;margin-top:4px">average muscle load on assisted lifts</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================== INTRO B (two-column) ===================== -->
+  <section style="padding:clamp(48px,7vw,96px) 0">
+    <div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(24px,4vw,56px);align-items:start">
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(26px,3.4vw,40px);line-height:1.08;letter-spacing:-.02em;color:#14171C;margin:0;max-width:16ch;text-wrap:balance">What an exoskeleton actually does</h2>
+      <div>
+        <p style="font-family:'Hanken Grotesk',sans-serif;font-size:clamp(16px,1.7vw,18px);line-height:1.7;color:#565E6B;margin:0">It's a wearable frame that supports your movement — springs and structure in a <strong style="color:#14171C">passive</strong> exo, motors and sensors in an <strong style="color:#14171C">active</strong> one. Either way, it carries part of the load so your body does less of the work.</p>
+        <p style="font-family:'Hanken Grotesk',sans-serif;font-size:clamp(16px,1.7vw,18px);line-height:1.7;color:#565E6B;margin:16px 0 0">{{ brandName }} covers three worlds — Pro, Particulier and Santé — testing and comparing the models in each, so you can choose with confidence.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SEGMENT CARDS B (clean grid) ===================== -->
+  <section style="padding:0 0 clamp(56px,8vw,104px)">
+    <div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,56px)">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(16px,2vw,24px)">
+        <sc-for list="{{ segments }}" as="s" hint-placeholder-count="3">
+          <a href="#" style="display:flex;flex-direction:column;background:#fff;border:1px solid #E3E6EA;border-radius:var(--radius-lg,18px);overflow:hidden;text-decoration:none" style-hover="border-color:#CFD4DB">
+            <div style="position:relative;aspect-ratio:16/11;background:#ECEEF1">
+              <image-slot id="{{ s.slotB }}" shape="rounded" radius="0" fit="cover" placeholder="{{ s.label }} photo" style="position:absolute;inset:0;width:100%;height:100%"></image-slot>
+            </div>
+            <div style="padding:clamp(20px,2vw,26px);display:flex;flex-direction:column;flex:1">
+              <div style="font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent,#1457E6);margin-bottom:10px">{{ s.tag }}</div>
+              <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:23px;color:#14171C;line-height:1.1">{{ s.label }}</div>
+              <p style="font-family:'Hanken Grotesk',sans-serif;font-size:15px;line-height:1.55;color:#565E6B;margin:10px 0 20px">{{ s.benefit }}</p>
+              <span style="margin-top:auto;display:inline-flex;align-items:center;gap:8px;color:var(--accent,#1457E6);font-weight:600;font-size:15px">{{ s.explore }} <span>→</span></span>
+            </div>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SHARED SECTIONS LABEL ===================== -->
+  <div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,56px);display:flex;align-items:center;gap:16px">
+    <span style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#8A92A0;white-space:nowrap">Shared across both directions</span>
+    <span style="flex:1;height:1px;background:#E3E6EA"></span>
+  </div>
+
+  <!-- ===================== FEATURED PRODUCTS ===================== -->
+  <section style="padding:clamp(40px,5vw,64px) 0 clamp(56px,8vw,96px)">
+    <div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,56px)">
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:clamp(22px,3vw,32px)">
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(26px,3.4vw,40px);line-height:1.05;letter-spacing:-.02em;color:#14171C;margin:0">Featured this month</h2>
+        <a href="#" style="display:inline-flex;align-items:center;gap:8px;color:var(--accent,#1457E6);font-weight:600;font-size:15px;text-decoration:none">Browse the full catalog <span>→</span></a>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:clamp(16px,2vw,22px)">
+        <sc-for list="{{ products }}" as="p" hint-placeholder-count="4">
+          <a href="#" style="display:flex;flex-direction:column;background:#fff;border:1px solid #E3E6EA;border-radius:var(--radius-lg,18px);overflow:hidden;text-decoration:none" style-hover="border-color:#CFD4DB">
+            <div style="position:relative;aspect-ratio:4/3;background:#ECEEF1">
+              <image-slot id="{{ p.slot }}" shape="rounded" radius="0" fit="cover" placeholder="{{ p.name }}" style="position:absolute;inset:0;width:100%;height:100%"></image-slot>
+              <span style="position:absolute;top:12px;left:12px;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.94);backdrop-filter:blur(4px);color:#14171C;font-weight:600;font-size:12px;padding:5px 11px;border-radius:999px"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent,#1457E6)"></span>{{ p.seg }}</span>
+            </div>
+            <div style="padding:18px;display:flex;flex-direction:column;flex:1">
+              <div style="font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8A92A0">{{ p.brand }}</div>
+              <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:18px;color:#14171C;line-height:1.2;margin-top:6px">{{ p.name }}</div>
+              <div style="margin-top:16px;padding-top:14px;border-top:1px solid #EEF0F2;display:flex;align-items:center;justify-content:space-between">
+                <span style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;color:#14171C">{{ p.price }}</span>
+                <span style="display:inline-flex;align-items:center;gap:6px;color:var(--accent,#1457E6);font-weight:600;font-size:14px">Read review <span>→</span></span>
+              </div>
+            </div>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== LATEST BLOG ===================== -->
+  <section style="padding:0 0 clamp(56px,8vw,96px)">
+    <div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,56px)">
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:clamp(22px,3vw,32px)">
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(26px,3.4vw,40px);line-height:1.05;letter-spacing:-.02em;color:#14171C;margin:0">From the journal</h2>
+        <a href="#" style="display:inline-flex;align-items:center;gap:8px;color:var(--accent,#1457E6);font-weight:600;font-size:15px;text-decoration:none">All articles <span>→</span></a>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:clamp(16px,2vw,24px)">
+        <sc-for list="{{ posts }}" as="a" hint-placeholder-count="3">
+          <a href="#" style="display:flex;flex-direction:column;background:#fff;border:1px solid #E3E6EA;border-radius:var(--radius-lg,18px);overflow:hidden;text-decoration:none" style-hover="border-color:#CFD4DB">
+            <div style="position:relative;aspect-ratio:16/9;background:#ECEEF1">
+              <image-slot id="{{ a.slot }}" shape="rounded" radius="0" fit="cover" placeholder="Article image" style="position:absolute;inset:0;width:100%;height:100%"></image-slot>
+            </div>
+            <div style="padding:20px;display:flex;flex-direction:column;flex:1">
+              <div style="display:flex;align-items:center;gap:10px;font-family:'Hanken Grotesk',sans-serif;font-size:12px;color:#8A92A0">
+                <span style="font-weight:600;color:var(--accent,#1457E6);letter-spacing:.06em;text-transform:uppercase">{{ a.cat }}</span>
+                <span style="width:3px;height:3px;border-radius:50%;background:#C4CAD2"></span>
+                <span>{{ a.date }}</span>
+              </div>
+              <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:19px;color:#14171C;line-height:1.25;margin:10px 0 0;text-wrap:pretty">{{ a.title }}</h3>
+              <p style="font-family:'Hanken Grotesk',sans-serif;font-size:15px;line-height:1.55;color:#565E6B;margin:10px 0 0">{{ a.excerpt }}</p>
+            </div>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== NEWSLETTER + CONTACT BAND ===================== -->
+  <section style="padding:0 clamp(20px,5vw,56px) clamp(48px,7vw,88px)">
+    <div style="max-width:1200px;margin:0 auto;background:#14171C;border-radius:clamp(16px,2vw,24px);padding:clamp(32px,5vw,64px);position:relative;overflow:hidden">
+      <div style="position:absolute;top:-40%;right:-10%;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle, color-mix(in srgb, var(--accent,#1457E6) 55%, transparent) 0%, transparent 70%);pointer-events:none"></div>
+      <div style="position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(24px,4vw,48px);align-items:center">
+        <div>
+          <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(26px,3.4vw,40px);line-height:1.08;letter-spacing:-.02em;color:#fff;margin:0;text-wrap:balance">Stay ahead of the curve</h2>
+          <p style="font-family:'Hanken Grotesk',sans-serif;font-size:clamp(15px,1.6vw,17px);line-height:1.6;color:rgba(255,255,255,.72);margin:14px 0 0;max-width:42ch">New reviews, field results and plain-language guides — once a month, no noise. Prefer to talk? <a href="#" style="color:#8FB6FF;text-decoration:none;font-weight:600">{{ contactEmail }}</a></p>
+        </div>
+        <form onSubmit="{{ onSubmit }}" style="display:flex;flex-wrap:wrap;gap:10px">
+          <input type="email" placeholder="you@company.com" style="flex:1;min-width:200px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.24);border-radius:var(--radius,10px);padding:15px 16px;color:#fff;font-family:'Hanken Grotesk',sans-serif;font-size:16px;outline:none" />
+          <button type="submit" style="background:var(--accent,#1457E6);color:#fff;font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:16px;padding:15px 24px;border:none;border-radius:var(--radius,10px);cursor:pointer;white-space:nowrap" style-hover="background:color-mix(in srgb, var(--accent,#1457E6) 84%, #000)">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer style="background:#fff;border-top:1px solid #E3E6EA">
+    <div style="max-width:1200px;margin:0 auto;padding:clamp(44px,5vw,72px) clamp(20px,5vw,56px) clamp(28px,3vw,40px)">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:clamp(28px,3vw,48px)">
+        <div style="grid-column:1/-1;max-width:300px;min-width:200px">
+          <a href="#" style="display:flex;align-items:center;gap:10px;text-decoration:none">
+            <span style="display:inline-flex;width:26px;height:26px;border-radius:7px;background:var(--accent,#1457E6);align-items:center;justify-content:center"><span style="display:block;width:11px;height:11px;border:2px solid #fff;border-radius:3px;transform:rotate(45deg)"></span></span>
+            <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;letter-spacing:-.02em;color:#14171C">{{ brandName }}</span>
+          </a>
+          <p style="font-family:'Hanken Grotesk',sans-serif;font-size:14px;line-height:1.6;color:#565E6B;margin:14px 0 0">The independent exoskeleton catalog and guide — reviews, comparisons and buying advice across every major brand.</p>
+          <div style="display:flex;gap:8px;margin-top:18px">
+            <a href="#" aria-label="LinkedIn" style="display:inline-flex;width:38px;height:38px;align-items:center;justify-content:center;border:1px solid #E3E6EA;border-radius:9px;color:#565E6B;text-decoration:none;font-weight:700;font-size:13px" style-hover="border-color:#CFD4DB;color:#14171C">in</a>
+            <a href="#" aria-label="YouTube" style="display:inline-flex;width:38px;height:38px;align-items:center;justify-content:center;border:1px solid #E3E6EA;border-radius:9px;color:#565E6B;text-decoration:none;font-weight:700;font-size:12px" style-hover="border-color:#CFD4DB;color:#14171C">YT</a>
+            <a href="#" aria-label="X" style="display:inline-flex;width:38px;height:38px;align-items:center;justify-content:center;border:1px solid #E3E6EA;border-radius:9px;color:#565E6B;text-decoration:none;font-weight:700;font-size:14px" style-hover="border-color:#CFD4DB;color:#14171C">X</a>
+          </div>
+        </div>
+        <div>
+          <div style="font-family:'Hanken Grotesk',sans-serif;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#14171C;margin-bottom:14px">Segments</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <a href="#" style="text-decoration:none;color:#565E6B;font-size:15px" style-hover="color:var(--accent,#1457E6)">Pro</a>
+            <a href="#" style="text-decoration:none;color:#565E6B;font-size:15px" style-hover="color:var(--accent,#1457E6)">Particulier</a>
+            <a href="#" style="text-decoration:none;color:#565E6B;font-size:15px" style-hover="color:var(--accent,#1457E6)">Santé</a>
+          </div>
+        </div>
+        <div>
+          <div style="font-family:'Hanken Grotesk',sans-serif;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#14171C;margin-bottom:14px">Catalog</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <a href="#" style="text-decoration:none;color:#565E6B;font-size:15px" style-hover="color:var(--accent,#1457E6)">All models</a>
+            <a href="#" style="text-decoration:none;color:#565E6B;font-size:15px" style-hover="color:var(--accent,#1457E6)">Active exos</a>
+            <a href="#" style="text-decoration:none;color:#565E6B;font-size:15px" style-hover="color:var(--accent,#1457E6)">Passive exos</a>
+            <a href="#" style="text-decoration:none;color:#565E6B;font-size:15px" style-hover="color:var(--accent,#1457E6)">Compare models</a>
+          </div>
+        </div>
+        <div>
+          <div style="font-family:'Hanken Grotesk',sans-serif;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#14171C;margin-bottom:14px">Company</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <a href="#" style="text-decoration:none;color:#565E6B;font-size:15px" style-hover="color:var(--accent,#1457E6)">Blog</a>
+            <a href="#" style="text-decoration:none;color:#565E6B;font-size:15px" style-hover="color:var(--accent,#1457E6)">About</a>
+            <a href="#" style="text-decoration:none;color:#565E6B;font-size:15px" style-hover="color:var(--accent,#1457E6)">Contact</a>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-top:clamp(32px,4vw,52px);padding-top:24px;border-top:1px solid #E3E6EA">
+        <span style="font-family:'Hanken Grotesk',sans-serif;font-size:13px;color:#8A92A0">© 2026 {{ brandName }}. All rights reserved.</span>
+        <div style="display:flex;flex-wrap:wrap;gap:18px">
+          <a href="#" style="text-decoration:none;color:#8A92A0;font-size:13px" style-hover="color:#14171C">Privacy</a>
+          <a href="#" style="text-decoration:none;color:#8A92A0;font-size:13px" style-hover="color:#14171C">Terms</a>
+          <a href="#" style="text-decoration:none;color:#8A92A0;font-size:13px" style-hover="color:#14171C">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== STYLE REFERENCE ===================== -->
+  <section style="background:#ECEEF1;border-top:1px solid #E3E6EA">
+    <div style="max-width:1200px;margin:0 auto;padding:clamp(48px,7vw,96px) clamp(20px,5vw,56px)">
+      <div style="font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent,#1457E6);margin-bottom:12px">Style reference</div>
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(28px,3.6vw,44px);line-height:1.05;letter-spacing:-.02em;color:#14171C;margin:0 0 8px">The visual system</h2>
+      <p style="font-family:'Hanken Grotesk',sans-serif;font-size:17px;line-height:1.6;color:#565E6B;margin:0 0 clamp(32px,4vw,52px);max-width:60ch">Palette, type scale and the core components the rest of the site builds on.</p>
+
+      <!-- palette -->
+      <div style="font-family:'Hanken Grotesk',sans-serif;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#14171C;margin-bottom:16px">Palette</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-bottom:clamp(40px,5vw,64px)">
+        <div style="background:#fff;border:1px solid #E3E6EA;border-radius:14px;overflow:hidden">
+          <div style="height:72px;background:var(--accent,#1457E6)"></div>
+          <div style="padding:12px"><div style="font-weight:600;font-size:14px;color:#14171C">Accent</div><div style="font-size:12px;color:#8A92A0;font-family:'Space Grotesk',sans-serif">#1457E6</div></div>
+        </div>
+        <div style="background:#fff;border:1px solid #E3E6EA;border-radius:14px;overflow:hidden">
+          <div style="height:72px;background:color-mix(in srgb, var(--accent,#1457E6) 84%, #000)"></div>
+          <div style="padding:12px"><div style="font-weight:600;font-size:14px;color:#14171C">Accent dark</div><div style="font-size:12px;color:#8A92A0;font-family:'Space Grotesk',sans-serif">hover</div></div>
+        </div>
+        <div style="background:#fff;border:1px solid #E3E6EA;border-radius:14px;overflow:hidden">
+          <div style="height:72px;background:color-mix(in srgb, var(--accent,#1457E6) 10%, #fff)"></div>
+          <div style="padding:12px"><div style="font-weight:600;font-size:14px;color:#14171C">Accent tint</div><div style="font-size:12px;color:#8A92A0;font-family:'Space Grotesk',sans-serif">surfaces</div></div>
+        </div>
+        <div style="background:#fff;border:1px solid #E3E6EA;border-radius:14px;overflow:hidden">
+          <div style="height:72px;background:#14171C"></div>
+          <div style="padding:12px"><div style="font-weight:600;font-size:14px;color:#14171C">Ink</div><div style="font-size:12px;color:#8A92A0;font-family:'Space Grotesk',sans-serif">#14171C</div></div>
+        </div>
+        <div style="background:#fff;border:1px solid #E3E6EA;border-radius:14px;overflow:hidden">
+          <div style="height:72px;background:#565E6B"></div>
+          <div style="padding:12px"><div style="font-weight:600;font-size:14px;color:#14171C">Ink 2</div><div style="font-size:12px;color:#8A92A0;font-family:'Space Grotesk',sans-serif">#565E6B</div></div>
+        </div>
+        <div style="background:#fff;border:1px solid #E3E6EA;border-radius:14px;overflow:hidden">
+          <div style="height:72px;background:#ECEEF1"></div>
+          <div style="padding:12px"><div style="font-weight:600;font-size:14px;color:#14171C">Graphite</div><div style="font-size:12px;color:#8A92A0;font-family:'Space Grotesk',sans-serif">#ECEEF1</div></div>
+        </div>
+        <div style="background:#fff;border:1px solid #E3E6EA;border-radius:14px;overflow:hidden">
+          <div style="height:72px;background:#F6F7F9"></div>
+          <div style="padding:12px"><div style="font-weight:600;font-size:14px;color:#14171C">Background</div><div style="font-size:12px;color:#8A92A0;font-family:'Space Grotesk',sans-serif">#F6F7F9</div></div>
+        </div>
+        <div style="background:#fff;border:1px solid #E3E6EA;border-radius:14px;overflow:hidden">
+          <div style="height:72px;background:#fff;border-bottom:1px solid #E3E6EA"></div>
+          <div style="padding:12px"><div style="font-weight:600;font-size:14px;color:#14171C">Surface</div><div style="font-size:12px;color:#8A92A0;font-family:'Space Grotesk',sans-serif">#FFFFFF</div></div>
+        </div>
+      </div>
+
+      <!-- type scale -->
+      <div style="font-family:'Hanken Grotesk',sans-serif;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#14171C;margin-bottom:16px">Type scale</div>
+      <div style="background:#fff;border:1px solid #E3E6EA;border-radius:16px;padding:clamp(20px,3vw,36px);margin-bottom:clamp(40px,5vw,64px);display:flex;flex-direction:column;gap:18px">
+        <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:16px;border-bottom:1px solid #EEF0F2;padding-bottom:18px"><span style="width:130px;font-family:'Space Grotesk',sans-serif;font-size:12px;color:#8A92A0">Display · Grotesk</span><span style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:48px;letter-spacing:-.025em;color:#14171C;line-height:1">Move more</span></div>
+        <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:16px;border-bottom:1px solid #EEF0F2;padding-bottom:18px"><span style="width:130px;font-family:'Space Grotesk',sans-serif;font-size:12px;color:#8A92A0">H2 · Section</span><span style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:34px;letter-spacing:-.02em;color:#14171C;line-height:1">Find where you fit</span></div>
+        <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:16px;border-bottom:1px solid #EEF0F2;padding-bottom:18px"><span style="width:130px;font-family:'Space Grotesk',sans-serif;font-size:12px;color:#8A92A0">H3 · Card title</span><span style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:22px;color:#14171C;line-height:1">Apex Back Assist</span></div>
+        <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:16px;border-bottom:1px solid #EEF0F2;padding-bottom:18px"><span style="width:130px;font-family:'Space Grotesk',sans-serif;font-size:12px;color:#8A92A0">Body · Hanken</span><span style="font-family:'Hanken Grotesk',sans-serif;font-size:17px;color:#565E6B;line-height:1.5;max-width:46ch">Wearable support that takes load off your muscles so effort goes further.</span></div>
+        <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:16px"><span style="width:130px;font-family:'Space Grotesk',sans-serif;font-size:12px;color:#8A92A0">Eyebrow · Caps</span><span style="font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent,#1457E6)">Human + machine</span></div>
+      </div>
+
+      <!-- components -->
+      <div style="font-family:'Hanken Grotesk',sans-serif;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#14171C;margin-bottom:16px">Core components</div>
+      <div style="background:#fff;border:1px solid #E3E6EA;border-radius:16px;padding:clamp(20px,3vw,36px)">
+        <div style="font-size:13px;color:#8A92A0;margin-bottom:14px;font-family:'Hanken Grotesk',sans-serif">Buttons</div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:28px">
+          <span style="display:inline-flex;align-items:center;gap:8px;background:var(--accent,#1457E6);color:#fff;font-weight:600;font-size:15px;padding:12px 20px;border-radius:var(--radius,10px)">Primary <span>→</span></span>
+          <span style="display:inline-flex;align-items:center;gap:8px;background:#fff;color:#14171C;font-weight:600;font-size:15px;padding:12px 20px;border:1px solid #CFD4DB;border-radius:var(--radius,10px)">Secondary</span>
+          <span style="display:inline-flex;align-items:center;gap:8px;color:var(--accent,#1457E6);font-weight:600;font-size:15px">Ghost link <span>→</span></span>
+          <span style="display:inline-flex;align-items:center;gap:6px;background:color-mix(in srgb, var(--accent,#1457E6) 12%, #fff);color:var(--accent,#1457E6);font-weight:600;font-size:13px;padding:6px 12px;border-radius:999px">Segment tag</span>
+        </div>
+        <div style="font-size:13px;color:#8A92A0;margin-bottom:14px;font-family:'Hanken Grotesk',sans-serif">Cards</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px">
+          <div style="border:1px solid #E3E6EA;border-radius:var(--radius-lg,18px);overflow:hidden;background:#fff">
+            <div style="aspect-ratio:4/3;background:#ECEEF1;position:relative"><span style="position:absolute;top:10px;left:10px;background:#fff;font-size:11px;font-weight:600;padding:4px 9px;border-radius:999px;color:#14171C">Pro</span></div>
+            <div style="padding:16px"><div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8A92A0;font-weight:600">Hilti</div><div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;color:#14171C;margin-top:4px">Product card</div><div style="margin-top:12px;padding-top:10px;border-top:1px solid #EEF0F2;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15px;color:#14171C">On quote</div></div>
+          </div>
+          <div style="border:1px solid #E3E6EA;border-radius:var(--radius-lg,18px);overflow:hidden;background:#fff">
+            <div style="aspect-ratio:16/9;background:#ECEEF1"></div>
+            <div style="padding:16px"><div style="font-size:11px;font-weight:600;color:var(--accent,#1457E6);text-transform:uppercase;letter-spacing:.06em">Guides</div><div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;color:#14171C;margin-top:8px;line-height:1.25">Blog card title</div><div style="font-size:13px;color:#565E6B;margin-top:8px;line-height:1.5">Short excerpt sits here.</div></div>
+          </div>
+          <div style="position:relative;border-radius:var(--radius-lg,18px);overflow:hidden;background:#0E1218;min-height:160px;display:flex;align-items:flex-end">
+            <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,11,16,.1),rgba(8,11,16,.8))"></div>
+            <div style="position:relative;padding:16px"><div style="font-size:11px;color:#8FB6FF;font-weight:600;text-transform:uppercase;letter-spacing:.1em">Segment</div><div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:18px;color:#fff;margin-top:6px">Segment card</div><div style="color:#fff;font-weight:600;font-size:13px;border-bottom:2px solid var(--accent,#1457E6);display:inline-block;margin-top:10px;padding-bottom:2px">Explore →</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;$preview&quot;: { &quot;width&quot;: 1440, &quot;height&quot;: 1024 },
+  &quot;accentColor&quot;: { &quot;editor&quot;: &quot;color&quot;, &quot;default&quot;: &quot;#1457E6&quot;, &quot;tsType&quot;: &quot;string&quot; },
+  &quot;cornerStyle&quot;: { &quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;soft&quot;, &quot;sharp&quot;], &quot;default&quot;: &quot;soft&quot;, &quot;tsType&quot;: &quot;string&quot; },
+  &quot;brandName&quot;: { &quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;EXOVIA&quot;, &quot;tsType&quot;: &quot;string&quot; }
+}">
+class Component extends DCLogic {
+  state = { menuOpen: false, vw: (typeof window !== 'undefined' ? window.innerWidth : 1440) };
+
+  componentDidMount() {
+    this._onResize = () => this.setState({ vw: window.innerWidth });
+    window.addEventListener('resize', this._onResize);
+  }
+  componentWillUnmount() {
+    if (this._onResize) window.removeEventListener('resize', this._onResize);
+  }
+
+  renderVals() {
+    const corner = this.props.cornerStyle ?? 'soft';
+    const radius = corner === 'sharp' ? '3px' : '10px';
+    const radiusLg = corner === 'sharp' ? '4px' : '18px';
+    const accent = this.props.accentColor ?? '#1457E6';
+    const brandName = this.props.brandName ?? 'EXOVIA';
+    const isNarrow = this.state.vw < 860;
+
+    const segments = [
+      { key: 'pro', label: 'Pro', tag: 'Workplace & industry', benefit: 'Less fatigue, fewer back and shoulder injuries, more done per shift.', explore: 'Explore Pro', slotA: 'segA-pro', slotB: 'segB-pro' },
+      { key: 'particulier', label: 'Particulier', tag: 'Everyday & outdoor', benefit: 'More capability with less effort — on the trail, the slope, at home.', explore: 'Explore Particulier', slotA: 'segA-part', slotB: 'segB-part' },
+      { key: 'sante', label: 'Santé', tag: 'Medical & rehab', benefit: 'Regain movement and autonomy, supported through every step.', explore: 'Explore Santé', slotA: 'segA-sante', slotB: 'segB-sante' },
+    ];
+
+    const products = [
+      { seg: 'Pro', brand: 'Hilti', name: 'EXO-S Back Assist', price: 'On quote', slot: 'prod-1' },
+      { seg: 'Particulier', brand: 'Skip·Arc', name: 'Stride Hip Exo', price: '$4,900', slot: 'prod-2' },
+      { seg: 'Santé', brand: 'ReWalk', name: 'Personal 7 Gait', price: 'On quote', slot: 'prod-3' },
+      { seg: 'Pro', brand: 'Ottobock', name: 'Shoulder Lift V2', price: '$3,200', slot: 'prod-4' },
+    ];
+
+    const posts = [
+      { cat: 'Pro', title: 'How back-assist exos cut warehouse injury claims', excerpt: 'Six-month data from three logistics sites — what actually moved.', date: 'Jun 12, 2026', slot: 'post-1' },
+      { cat: 'Guides', title: 'Active vs passive exoskeletons, explained', excerpt: 'Motors or springs? The honest trade-offs, and who each one suits.', date: 'May 30, 2026', slot: 'post-2' },
+      { cat: 'Santé', title: 'Funding a rehab exoskeleton in 2026', excerpt: 'Subsidies, insurance and clinical pathways, in plain language.', date: 'May 18, 2026', slot: 'post-3' },
+    ];
+
+    return {
+      radius, radiusLg, accent, brandName,
+      isNarrow, isWide: !isNarrow,
+      menuOpen: this.state.menuOpen,
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      onSubmit: (e) => { e.preventDefault(); },
+      contactEmail: 'hello' + '@' + 'exovia.com',
+      segments, products, posts,
+    };
+  }
+}
+</script>
+</body>
+</html>

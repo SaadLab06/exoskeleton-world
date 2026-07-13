@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(unzip -l \"Multi-brand design exploration.zip\")",
+      "Bash(php -l theme/taxonomy-brand.php)",
+      "Bash(php .preview/build-zip.php)"
+    ]
+  }
+}

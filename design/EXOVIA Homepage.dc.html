@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500;1,6..72,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=DM+Serif+Display:ital@0;1&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="image-slot.js"></script>
+<style>
+  :root{--accent:#0E6E62;--radius:12px;--radius-lg:20px;--display:'Playfair Display'}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:#F4F0E9;color:#211E1A;font-family:'Hanken Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  ::selection{background:#0E6E62;color:#fff}
+  .ev-zoom img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .ev-zoom:hover img{transform:scale(1.05)}
+  @keyframes evDrop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+</style>
+</helmet>
+
+<div style="--accent:{{ accent }};--radius:{{ radius }};--radius-lg:{{ radiusLg }};--display:{{ displayFont }};min-height:100vh;overflow-x:hidden;background:#F4F0E9">
+
+  <!-- ===================== ANNOUNCEMENT STRIP ===================== -->
+  <div style="background:color-mix(in srgb, var(--accent,#0E6E62) 9%, #F4F0E9);border-bottom:1px solid color-mix(in srgb, var(--accent,#0E6E62) 18%, #F4F0E9)">
+    <div style="max-width:1180px;margin:0 auto;padding:9px clamp(20px,5vw,56px);display:flex;align-items:center;justify-content:center;gap:10px;text-align:center">
+      <span style="font-family:'Hanken Grotesk',sans-serif;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--accent,#0E6E62);padding:3px 8px;border-radius:5px">New</span>
+      <a href="#" style="font-family:'Hanken Grotesk',sans-serif;font-size:14px;color:#4A4438;text-decoration:none">The 2026 exoskeleton buyer's guide is live <span style="color:var(--accent,#0E6E62);font-weight:600">— read it →</span></a>
+    </div>
+  </div>
+
+  <!-- ===================== STICKY NAV ===================== -->
+  <header style="position:sticky;top:0;z-index:60;background:rgba(244,240,233,.85);backdrop-filter:blur(14px);border-bottom:1px solid #E7E0D5">
+    <div style="position:relative;max-width:1180px;margin:0 auto;padding:0 clamp(20px,5vw,56px);height:68px;display:flex;align-items:center;justify-content:space-between;gap:24px">
+      <a href="#" style="display:flex;align-items:center;gap:9px;text-decoration:none;flex:none">
+        <span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--accent,#0E6E62)"></span>
+        <span style="font-family:var(--display,'Playfair Display'),'Newsreader',serif;font-weight:700;font-size:23px;letter-spacing:-.01em;color:#211E1A">{{ brandName }}</span>
+      </a>
+
+      <sc-if value="{{ isWide }}" hint-placeholder-val="{{ true }}">
+        <nav style="display:flex;align-items:center;gap:4px">
+          <a href="#" style="text-decoration:none;color:#5C564C;font-weight:500;font-size:15px;padding:8px 11px;border-radius:8px" style-hover="color:var(--accent,#0E6E62)">Pro</a>
+          <a href="#" style="text-decoration:none;color:#5C564C;font-weight:500;font-size:15px;padding:8px 11px;border-radius:8px" style-hover="color:var(--accent,#0E6E62)">Particulier</a>
+          <a href="#" style="text-decoration:none;color:#5C564C;font-weight:500;font-size:15px;padding:8px 11px;border-radius:8px" style-hover="color:var(--accent,#0E6E62)">Santé</a>
+          <span style="width:1px;height:18px;background:#D8CFC0;margin:0 6px"></span>
+          <a href="#" style="text-decoration:none;color:#5C564C;font-weight:500;font-size:15px;padding:8px 11px;border-radius:8px" style-hover="color:var(--accent,#0E6E62)">Catalog</a>
+          <a href="#" style="text-decoration:none;color:#5C564C;font-weight:500;font-size:15px;padding:8px 11px;border-radius:8px" style-hover="color:var(--accent,#0E6E62)">Blog</a>
+          <a href="#" style="text-decoration:none;color:#5C564C;font-weight:500;font-size:15px;padding:8px 11px;border-radius:8px" style-hover="color:var(--accent,#0E6E62)">Contact</a>
+          <a href="#" style="margin-left:10px;display:inline-flex;align-items:center;gap:7px;background:var(--accent,#0E6E62);color:#fff;font-weight:600;font-size:15px;line-height:1;padding:11px 17px;border-radius:var(--radius,12px);text-decoration:none" style-hover="background:color-mix(in srgb, var(--accent,#0E6E62) 84%, #000)">Browse catalog</a>
+        </nav>
+      </sc-if>
+
+      <sc-if value="{{ isNarrow }}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{ toggleMenu }}" aria-label="Menu" style="display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:42px;height:42px;padding:0 10px;background:#fff;border:1px solid #D8CFC0;border-radius:10px;cursor:pointer">
+          <span style="display:block;height:2px;background:#211E1A;border-radius:2px"></span>
+          <span style="display:block;height:2px;background:#211E1A;border-radius:2px"></span>
+          <span style="display:block;height:2px;background:#211E1A;border-radius:2px"></span>
+        </button>
+      </sc-if>
+    </div>
+
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="background:#FCFAF6;border-top:1px solid #E7E0D5;border-bottom:1px solid #E7E0D5;padding:14px clamp(20px,5vw,56px) 22px;display:flex;flex-direction:column;gap:4px;animation:evDrop .18s ease">
+        <a href="#" onClick="{{ closeMenu }}" style="text-decoration:none;color:#211E1A;font-weight:600;font-size:17px;padding:12px 6px;border-bottom:1px solid #EFE9DF">Pro</a>
+        <a href="#" onClick="{{ closeMenu }}" style="text-decoration:none;color:#211E1A;font-weight:600;font-size:17px;padding:12px 6px;border-bottom:1px solid #EFE9DF">Particulier</a>
+        <a href="#" onClick="{{ closeMenu }}" style="text-decoration:none;color:#211E1A;font-weight:600;font-size:17px;padding:12px 6px;border-bottom:1px solid #EFE9DF">Santé</a>
+        <a href="#" onClick="{{ closeMenu }}" style="text-decoration:none;color:#5C564C;font-weight:500;font-size:16px;padding:11px 6px">Catalog</a>
+        <a href="#" onClick="{{ closeMenu }}" style="text-decoration:none;color:#5C564C;font-weight:500;font-size:16px;padding:11px 6px">Blog</a>
+        <a href="#" onClick="{{ closeMenu }}" style="text-decoration:none;color:#5C564C;font-weight:500;font-size:16px;padding:11px 6px">Contact</a>
+        <a href="#" onClick="{{ closeMenu }}" style="margin-top:10px;text-align:center;background:var(--accent,#0E6E62);color:#fff;font-weight:600;font-size:16px;padding:14px;border-radius:var(--radius,12px);text-decoration:none">Browse catalog</a>
+      </div>
+    </sc-if>
+  </header>
+
+  <!-- ===================== HERO (edge-bleed, asymmetric) ===================== -->
+  <section style="position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));align-items:stretch;border-bottom:1px solid #E7E0D5">
+    <div data-reveal style="padding:clamp(40px,5vw,80px) clamp(28px,4vw,60px) clamp(40px,5vw,80px) max(20px, calc((100vw - 1180px) / 2));display:flex;flex-direction:column;justify-content:center">
+      <div style="display:inline-flex;align-items:center;gap:8px;font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent,#0E6E62);margin-bottom:24px"><span style="width:18px;height:1.5px;background:var(--accent,#0E6E62)"></span>The independent exoskeleton guide</div>
+      <h1 style="font-family:var(--display,'Playfair Display'),'Newsreader',serif;font-weight:600;font-size:clamp(42px,5.4vw,78px);line-height:1.0;letter-spacing:-.022em;color:#211E1A;margin:0;max-width:13ch">Find the exoskeleton that <em style="font-style:italic;color:var(--accent,#0E6E62)">fits your life.</em></h1>
+      <p style="font-family:'Hanken Grotesk',sans-serif;font-size:clamp(16px,1.6vw,19px);line-height:1.6;color:#5C564C;margin:24px 0 0;max-width:44ch">We test, review and compare exoskeletons from every major brand — for work, everyday life, and recovery. No sales pitch, just honest, side-by-side advice.</p>
+
+      <div style="margin-top:30px">
+        <div style="font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#8C857A;margin-bottom:12px">Start with your world</div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <a href="#" style="display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #D8CFC0;border-radius:999px;padding:10px 18px;text-decoration:none;font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:15px;color:#211E1A" style-hover="border-color:var(--accent,#0E6E62);color:var(--accent,#0E6E62)">Pro</a>
+          <a href="#" style="display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #D8CFC0;border-radius:999px;padding:10px 18px;text-decoration:none;font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:15px;color:#211E1A" style-hover="border-color:var(--accent,#0E6E62);color:var(--accent,#0E6E62)">Particulier</a>
+          <a href="#" style="display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #D8CFC0;border-radius:999px;padding:10px 18px;text-decoration:none;font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:15px;color:#211E1A" style-hover="border-color:var(--accent,#0E6E62);color:var(--accent,#0E6E62)">Santé</a>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:26px">
+        <a href="#" style="display:inline-flex;align-items:center;gap:9px;background:var(--accent,#0E6E62);color:#fff;font-weight:600;font-size:16px;line-height:1;padding:15px 24px;border-radius:var(--radius,12px);text-decoration:none" style-hover="background:color-mix(in srgb, var(--accent,#0E6E62) 84%, #000)">Browse the catalog <span style="font-size:17px">→</span></a>
+        <a href="#" style="display:inline-flex;align-items:center;gap:9px;background:#fff;color:#211E1A;font-weight:600;font-size:16px;line-height:1;padding:15px 24px;border:1px solid #D8CFC0;border-radius:var(--radius,12px);text-decoration:none" style-hover="border-color:#211E1A">Read the latest reviews</a>
+      </div>
+    </div>
+
+    <div class="ev-zoom" data-reveal style="position:relative;min-height:clamp(440px,62vh,760px);overflow:hidden;background:#2A2620">
+      <image-slot id="jr-hero" shape="rounded" radius="0" fit="cover" placeholder="Drop hero photo — a person wearing an exoskeleton in real use" style="position:absolute;inset:0;width:100%;height:100%"></image-slot>
+      <div style="position:absolute;left:clamp(16px,2vw,28px);bottom:clamp(16px,2vw,28px);background:#fff;border:1px solid #EFE9DF;border-radius:16px;padding:12px;box-shadow:0 18px 50px rgba(33,30,26,.22);display:flex;align-items:center;gap:12px;max-width:268px">
+        <div style="position:relative;width:54px;height:54px;border-radius:11px;overflow:hidden;background:#ECE6DB;flex:none">
+          <image-slot id="jr-hero-thumb" shape="rounded" radius="0" fit="cover" placeholder="" style="position:absolute;inset:0;width:100%;height:100%"></image-slot>
+        </div>
+        <div style="min-width:0">
+          <div style="font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#8C857A">Featured review</div>
+          <div style="font-family:'Newsreader',serif;font-weight:600;font-size:16px;color:#211E1A;line-height:1.15;margin-top:2px">Hilti EXO-S</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:4px">
+            <span style="font-family:'Hanken Grotesk',sans-serif;font-weight:700;font-size:13px;color:var(--accent,#0E6E62)">★ 4.5</span>
+            <span style="font-family:'Hanken Grotesk',sans-serif;font-size:13px;color:var(--accent,#0E6E62);font-weight:600">Read →</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== STAT META BAR ===================== -->
+  <div style="border-bottom:1px solid #E7E0D5;background:#F4F0E9">
+    <div data-reveal style="max-width:1180px;margin:0 auto;padding:0 clamp(20px,5vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
+      <div style="padding:clamp(20px,2.4vw,30px) 24px clamp(20px,2.4vw,30px) 0;display:flex;align-items:baseline;gap:12px"><span style="font-family:'Newsreader',serif;font-weight:600;font-size:clamp(26px,3vw,34px);color:#211E1A;line-height:1">3</span><span style="font-family:'Hanken Grotesk',sans-serif;font-size:14px;color:#8C857A;line-height:1.3">segments<br>Pro · Particulier · Santé</span></div>
+      <div style="padding:clamp(20px,2.4vw,30px) 24px;border-left:1px solid #E7E0D5;display:flex;align-items:baseline;gap:12px"><span style="font-family:'Newsreader',serif;font-weight:600;font-size:clamp(26px,3vw,34px);color:#211E1A;line-height:1">40+</span><span style="font-family:'Hanken Grotesk',sans-serif;font-size:14px;color:#8C857A;line-height:1.3">models<br>independently reviewed</span></div>
+      <div style="padding:clamp(20px,2.4vw,30px) 24px;border-left:1px solid #E7E0D5;display:flex;align-items:baseline;gap:12px"><span style="font-family:'Newsreader',serif;font-weight:600;font-size:clamp(26px,3vw,34px);color:#211E1A;line-height:1">12</span><span style="font-family:'Hanken Grotesk',sans-serif;font-size:14px;color:#8C857A;line-height:1.3">brands<br>compared head-to-head</span></div>
+      <div style="padding:clamp(20px,2.4vw,30px) 0 clamp(20px,2.4vw,30px) 24px;border-left:1px solid #E7E0D5;display:flex;align-items:center;gap:10px"><span style="width:8px;height:8px;border-radius:50%;background:var(--accent,#0E6E62);flex:none"></span><span style="font-family:'Hanken Grotesk',sans-serif;font-size:14px;color:#5C564C;line-height:1.4;font-weight:500">Independent &amp; reader-supported — we don't sell devices.</span></div>
+    </div>
+  </div>
+
+  <!-- ===================== 01 — SEGMENTS ===================== -->
+  <section style="padding:clamp(56px,8vw,112px) 0">
+    <div style="max-width:1180px;margin:0 auto;padding:0 clamp(20px,5vw,56px)">
+      <div data-reveal style="display:flex;align-items:flex-end;gap:clamp(14px,2vw,26px);margin-bottom:clamp(28px,3.5vw,48px)">
+        <span style="font-family:var(--display,'Playfair Display'),'Newsreader',serif;font-style:italic;font-weight:600;font-size:clamp(28px,3.2vw,42px);color:var(--accent,#0E6E62);line-height:.7">01</span>
+        <h2 style="font-family:var(--display,'Playfair Display'),'Newsreader',serif;font-weight:600;font-size:clamp(28px,3.7vw,50px);letter-spacing:-.02em;color:#211E1A;margin:0;line-height:1.02">Choose your world</h2>
+        <span style="flex:1;height:1px;background:#D8CFC0;margin-bottom:12px"></span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(262px,1fr));gap:clamp(16px,2vw,24px)">
+        <sc-for list="{{ segments }}" as="s" hint-placeholder-count="3">
+          <a href="#" data-reveal style="display:flex;flex-direction:column;text-decoration:none">
+            <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:14px">
+              <span style="font-family:'Newsreader',serif;font-weight:500;font-size:15px;color:#A79E8E">{{ s.num }}</span>
+              <span style="flex:1;height:1px;background:#E0D8CB"></span>
+            </div>
+            <div class="ev-zoom" style="position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(400px,46vw,500px);border-radius:var(--radius-lg,20px);overflow:hidden;background:#2A2620">
+              <image-slot id="{{ s.slot }}" shape="rounded" radius="0" fit="cover" placeholder="{{ s.photoHint }}" style="position:absolute;inset:0;width:100%;height:100%"></image-slot>
+              <div style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(28,24,20,0) 30%, rgba(28,24,20,.9) 100%)"></div>
+              <div style="position:relative;padding:clamp(22px,2.6vw,30px)">
+                <div style="font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9FE3D6;margin-bottom:10px">{{ s.tag }}</div>
+                <div style="font-family:'Newsreader',serif;font-weight:600;font-size:clamp(26px,2.8vw,32px);color:#fff;line-height:1.05">{{ s.label }}</div>
+                <p style="font-family:'Hanken Grotesk',sans-serif;font-size:15px;line-height:1.5;color:rgba(255,255,255,.86);margin:10px 0 18px;max-width:30ch">{{ s.benefit }}</p>
+                <span style="display:inline-flex;align-items:center;gap:8px;color:#fff;font-weight:600;font-size:15px;border-bottom:2px solid var(--accent,#0E6E62);padding-bottom:3px">{{ s.explore }} <span>→</span></span>
+              </div>
+            </div>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 02 — REVIEWS (featured + ranked index) ===================== -->
+  <section style="background:#FCFAF6;border-top:1px solid #EFE9DF;border-bottom:1px solid #EFE9DF">
+    <div style="max-width:1180px;margin:0 auto;padding:clamp(56px,8vw,104px) clamp(20px,5vw,56px)">
+      <div data-reveal style="display:flex;align-items:flex-end;gap:clamp(14px,2vw,26px);margin-bottom:clamp(28px,3.5vw,48px)">
+        <span style="font-family:var(--display,'Playfair Display'),'Newsreader',serif;font-style:italic;font-weight:600;font-size:clamp(28px,3.2vw,42px);color:var(--accent,#0E6E62);line-height:.7">02</span>
+        <h2 style="font-family:var(--display,'Playfair Display'),'Newsreader',serif;font-weight:600;font-size:clamp(28px,3.7vw,50px);letter-spacing:-.02em;color:#211E1A;margin:0;line-height:1.02">Tested &amp; ranked</h2>
+        <span style="flex:1;height:1px;background:#D8CFC0;margin-bottom:12px"></span>
+        <a href="#" style="display:none;align-items:center;gap:8px;color:var(--accent,#0E6E62);font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap;margin-bottom:6px">Full catalog →</a>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:clamp(20px,3vw,40px);align-items:stretch">
+        <!-- featured -->
+        <a href="#" class="ev-zoom" data-reveal style="flex:1.3 1 340px;display:flex;flex-direction:column;background:#fff;border:1px solid #E7E0D5;border-radius:var(--radius-lg,20px);overflow:hidden;text-decoration:none" style-hover="border-color:#D8CFC0">
+          <div style="position:relative;aspect-ratio:16/10;background:#ECE6DB;overflow:hidden">
+            <image-slot id="rev-1" shape="rounded" radius="0" fit="cover" placeholder="Hilti EXO-S Back Assist" style="position:absolute;inset:0;width:100%;height:100%"></image-slot>
+            <span style="position:absolute;top:14px;left:14px;display:inline-flex;align-items:center;gap:6px;background:var(--accent,#0E6E62);color:#fff;font-weight:700;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:999px">Editor's pick</span>
+            <span style="position:absolute;top:14px;right:14px;display:inline-flex;align-items:center;gap:4px;background:rgba(33,30,26,.82);backdrop-filter:blur(4px);color:#fff;font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px"><span style="color:#FFD66B">★</span> 4.5</span>
+          </div>
+          <div style="padding:clamp(20px,2.4vw,30px);display:flex;flex-direction:column;flex:1">
+            <div style="font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8C857A">Hilti · Pro</div>
+            <div style="font-family:'Newsreader',serif;font-weight:600;font-size:clamp(24px,2.6vw,32px);color:#211E1A;line-height:1.1;margin-top:6px">EXO-S Back Assist</div>
+            <p style="font-family:'Hanken Grotesk',sans-serif;font-size:16px;line-height:1.6;color:#5C564C;margin:12px 0 0;max-width:48ch">Best for repetitive heavy lifting — near-silent, light, and barely noticeable once it's on. The bar against which we judge every back exo.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:0;margin-top:20px;border-top:1px solid #EFE9DF;padding-top:16px">
+              <div style="padding-right:20px"><div style="font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#A79E8E;font-weight:600">Type</div><div style="font-family:'Newsreader',serif;font-size:16px;color:#211E1A;margin-top:3px">Passive</div></div>
+              <div style="padding:0 20px;border-left:1px solid #EFE9DF"><div style="font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#A79E8E;font-weight:600">Body</div><div style="font-family:'Newsreader',serif;font-size:16px;color:#211E1A;margin-top:3px">Lower back</div></div>
+              <div style="padding:0 20px;border-left:1px solid #EFE9DF"><div style="font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#A79E8E;font-weight:600">Weight</div><div style="font-family:'Newsreader',serif;font-size:16px;color:#211E1A;margin-top:3px">2.1 kg</div></div>
+            </div>
+            <div style="margin-top:auto;padding-top:20px;display:flex;align-items:center;justify-content:space-between;gap:12px">
+              <span style="font-family:'Newsreader',serif;font-weight:600;font-size:20px;color:#211E1A">On quote</span>
+              <span style="display:inline-flex;align-items:center;gap:8px;background:var(--accent,#0E6E62);color:#fff;font-weight:600;font-size:15px;padding:11px 18px;border-radius:var(--radius,12px)">Read full review <span>→</span></span>
+            </div>
+          </div>
+        </a>
+
+        <!-- ranked list -->
+        <div style="flex:1 1 300px;display:flex;flex-direction:column">
+          <div style="font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#8C857A;margin-bottom:6px">The rest of the top 5</div>
+          <sc-for list="{{ restReviews }}" as="r" hint-placeholder-count="4">
+            <a href="#" data-reveal style="display:flex;align-items:center;gap:16px;padding:18px 6px;border-bottom:1px solid #E7E0D5;text-decoration:none" style-hover="background:#F7F3EC">
+              <span style="font-family:'Newsreader',serif;font-weight:500;font-size:24px;color:#C2B9A8;width:34px;flex:none;text-align:center">{{ r.rank }}</span>
+              <div style="position:relative;width:64px;height:64px;border-radius:12px;overflow:hidden;background:#ECE6DB;flex:none">
+                <image-slot id="{{ r.slot }}" shape="rounded" radius="0" fit="cover" placeholder="" style="position:absolute;inset:0;width:100%;height:100%"></image-slot>
+              </div>
+              <div style="flex:1;min-width:0">
+                <div style="font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8C857A">{{ r.brand }} · {{ r.seg }}</div>
+                <div style="font-family:'Newsreader',serif;font-weight:600;font-size:18px;color:#211E1A;line-height:1.15;margin-top:2px">{{ r.name }}</div>
+                <div style="display:flex;align-items:center;gap:10px;margin-top:4px">
+                  <span style="font-family:'Hanken Grotesk',sans-serif;font-weight:700;font-size:13px;color:var(--accent,#0E6E62)">★ {{ r.rating }}</span>
+                  <span style="font-family:'Hanken Grotesk',sans-serif;font-size:13px;color:#8C857A">{{ r.price }}</span>
+                </div>
+              </div>
+              <span style="color:#C2B9A8;font-size:18px;flex:none">→</span>
+            </a>
+          </sc-for>
+          <a href="#" style="display:inline-flex;align-items:center;gap:8px;color:var(--accent,#0E6E62);font-weight:600;font-size:15px;text-decoration:none;margin-top:20px">Browse all 40+ models <span>→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 03 — COMPARE SIDE BY SIDE ===================== -->
+  <section style="padding:clamp(56px,8vw,112px) 0">
+    <div style="max-width:1180px;margin:0 auto;padding:0 clamp(20px,5vw,56px)">
+      <div data-reveal style="display:flex;align-items:flex-end;gap:clamp(14px,2vw,26px);margin-bottom:clamp(20px,2.5vw,32px)">
+        <span style="font-family:var(--display,'Playfair Display'),'Newsreader',serif;font-style:italic;font-weight:600;font-size:clamp(28px,3.2vw,42px);color:var(--accent,#0E6E62);line-height:.7">03</span>
+        <h2 style="font-family:var(--display,'Playfair Display'),'Newsreader',serif;font-weight:600;font-size:clamp(28px,3.7vw,50px);letter-spacing:-.02em;color:#211E1A;margin:0;line-height:1.02">Compare side by side</h2>
+        <span style="flex:1;height:1px;background:#D8CFC0;margin-bottom:12px"></span>
+      </div>
+      <p style="font-family:'Hanken Grotesk',sans-serif;font-size:clamp(15px,1.6vw,17px);line-height:1.6;color:#5C564C;margin:0 0 clamp(24px,3vw,36px);max-width:54ch">Put any two models head to head — spec for spec. Here's a back-assist exo against an everyday hip exo.</p>
+
+      <div data-reveal style="background:#fff;border:1px solid #E7E0D5;border-radius:var(--radius-lg,20px);overflow:hidden">
+        <!-- header row -->
+        <div style="display:grid;grid-template-columns:minmax(92px,0.9fr) 1fr 1fr;border-bottom:1px solid #E7E0D5">
+          <div style="padding:clamp(16px,2vw,24px);background:#FCFAF6"></div>
+          <div style="padding:clamp(16px,2vw,24px);display:flex;flex-direction:column;gap:10px;border-left:1px solid #E7E0D5">
+            <div style="position:relative;width:100%;max-width:120px;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#ECE6DB"><image-slot id="cmp-a" shape="rounded" radius="0" fit="cover" placeholder="Model A" style="position:absolute;inset:0;width:100%;height:100%"></image-slot></div>
+            <div><div style="font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8C857A">Hilti · Pro</div><div style="font-family:'Newsreader',serif;font-weight:600;font-size:clamp(17px,1.9vw,21px);color:#211E1A;line-height:1.15;margin-top:2px">EXO-S Back Assist</div><div style="font-family:'Hanken Grotesk',sans-serif;font-weight:700;font-size:13px;color:var(--accent,#0E6E62);margin-top:4px">★ 4.5</div></div>
+          </div>
+          <div style="padding:clamp(16px,2vw,24px);display:flex;flex-direction:column;gap:10px;border-left:1px solid #E7E0D5">
+            <div style="position:relative;width:100%;max-width:120px;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#ECE6DB"><image-slot id="cmp-b" shape="rounded" radius="0" fit="cover" placeholder="Model B" style="position:absolute;inset:0;width:100%;height:100%"></image-slot></div>
+            <div><div style="font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8C857A">Hypershell · Particulier</div><div style="font-family:'Newsreader',serif;font-weight:600;font-size:clamp(17px,1.9vw,21px);color:#211E1A;line-height:1.15;margin-top:2px">Pro X Hip Exo</div><div style="font-family:'Hanken Grotesk',sans-serif;font-weight:700;font-size:13px;color:var(--accent,#0E6E62);margin-top:4px">★ 4.2</div></div>
+          </div>
+        </div>
+        <!-- spec rows -->
+        <sc-for list="{{ compareRows }}" as="row" hint-placeholder-count="6">
+          <div style="display:grid;grid-template-columns:minmax(92px,0.9fr) 1fr 1fr;border-bottom:1px solid #EFE9DF">
+            <div style="padding:14px clamp(14px,2vw,24px);background:#FCFAF6;font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#8C857A;display:flex;align-items:center">{{ row.label }}</div>
+            <div style="padding:14px clamp(14px,2vw,24px);border-left:1px solid #EFE9DF;font-family:'Newsreader',serif;font-size:clamp(15px,1.7vw,18px);color:#211E1A;display:flex;align-items:center">{{ row.a }}</div>
+            <div style="padding:14px clamp(14px,2vw,24px);border-left:1px solid #EFE9DF;font-family:'Newsreader',serif;font-size:clamp(15px,1.7vw,18px);color:#211E1A;display:flex;align-items:center">{{ row.b }}</div>
+          </div>
+        </sc-for>
+        <!-- footer -->
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:clamp(16px,2vw,24px)">
+          <span style="font-family:'Hanken Grotesk',sans-serif;font-size:14px;color:#8C857A">Different needs, different winners — see the full breakdown.</span>
+          <a href="#" style="display:inline-flex;align-items:center;gap:8px;background:var(--accent,#0E6E62);color:#fff;font-weight:600;font-size:15px;padding:12px 20px;border-radius:var(--radius,12px);text-decoration:none" style-hover="background:color-mix(in srgb, var(--accent,#0E6E62) 84%, #000)">Open the comparison tool <span>→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 04 — FROM THE JOURNAL ===================== -->
+  <section style="background:#FCFAF6;border-top:1px solid #EFE9DF">
+    <div style="max-width:1180px;margin:0 auto;padding:clamp(56px,8vw,104px) clamp(20px,5vw,56px)">
+      <div data-reveal style="display:flex;align-items:flex-end;gap:clamp(14px,2vw,26px);margin-bottom:clamp(28px,3.5vw,48px)">
+        <span style="font-family:var(--display,'Playfair Display'),'Newsreader',serif;font-style:italic;font-weight:600;font-size:clamp(28px,3.2vw,42px);color:var(--accent,#0E6E62);line-height:.7">04</span>
+        <h2 style="font-family:var(--display,'Playfair Display'),'Newsreader',serif;font-weight:600;font-size:clamp(28px,3.7vw,50px);letter-spacing:-.02em;color:#211E1A;margin:0;line-height:1.02">From the journal</h2>
+        <span style="flex:1;height:1px;background:#D8CFC0;margin-bottom:12px"></span>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:clamp(20px,3vw,44px);align-items:stretch">
+        <a href="#" class="ev-zoom" data-reveal style="flex:1.25 1 340px;display:flex;flex-direction:column;text-decoration:none">
+          <div style="position:relative;aspect-ratio:16/10;border-radius:var(--radius-lg,20px);overflow:hidden;background:#ECE6DB">
+            <image-slot id="jr-feat" shape="rounded" radius="0" fit="cover" placeholder="Featured article image" style="position:absolute;inset:0;width:100%;height:100%"></image-slot>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;font-family:'Hanken Grotesk',sans-serif;font-size:12px;color:#8C857A;margin-top:18px">
+            <span style="font-weight:600;color:var(--accent,#0E6E62);letter-spacing:.06em;text-transform:uppercase">Comparison</span>
+            <span style="width:3px;height:3px;border-radius:50%;background:#C9C0B0"></span><span>Jun 14, 2026</span>
+          </div>
+          <h3 style="font-family:'Newsreader',serif;font-weight:600;font-size:clamp(23px,2.6vw,34px);color:#211E1A;line-height:1.14;margin:10px 0 0;text-wrap:pretty;max-width:18ch">The 7 best back-assist exoskeletons of 2026, ranked</h3>
+          <p style="font-family:'Hanken Grotesk',sans-serif;font-size:16px;line-height:1.6;color:#5C564C;margin:12px 0 0;max-width:50ch">Six weeks, three worksites, the leading industrial back exos head to head. Here's what we'd actually buy.</p>
+        </a>
+
+        <div style="flex:1 1 300px;display:flex;flex-direction:column;justify-content:center">
+          <sc-for list="{{ posts }}" as="a" hint-placeholder-count="3">
+            <a href="#" data-reveal style="display:flex;flex-direction:column;gap:6px;padding:clamp(18px,2vw,22px) 0;border-top:1px solid #E7E0D5;text-decoration:none" style-hover="opacity:.72">
+              <div style="display:flex;align-items:center;gap:10px;font-family:'Hanken Grotesk',sans-serif;font-size:11px;color:#8C857A">
+                <span style="font-weight:600;color:var(--accent,#0E6E62);letter-spacing:.06em;text-transform:uppercase">{{ a.cat }}</span>
+                <span style="width:3px;height:3px;border-radius:50%;background:#C9C0B0"></span><span>{{ a.date }}</span>
+              </div>
+              <h3 style="font-family:'Newsreader',serif;font-weight:600;font-size:clamp(18px,1.9vw,22px);color:#211E1A;line-height:1.2;margin:0;text-wrap:pretty">{{ a.title }}</h3>
+            </a>
+          </sc-for>
+          <a href="#" style="display:inline-flex;align-items:center;gap:8px;color:var(--accent,#0E6E62);font-weight:600;font-size:15px;text-decoration:none;margin-top:22px;padding-top:18px;border-top:1px solid #E7E0D5">All articles <span>→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== NEWSLETTER + CONTACT (deep band) ===================== -->
+  <section style="padding:clamp(56px,8vw,104px) clamp(20px,5vw,56px)">
+    <div data-reveal style="max-width:1180px;margin:0 auto;background:#211E1A;border-radius:clamp(18px,2.4vw,28px);padding:clamp(34px,5vw,68px);position:relative;overflow:hidden">
+      <div style="position:absolute;top:-45%;right:-8%;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle, color-mix(in srgb, var(--accent,#0E6E62) 70%, transparent) 0%, transparent 70%);pointer-events:none"></div>
+      <div style="position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(24px,4vw,48px);align-items:center">
+        <div>
+          <h2 style="font-family:var(--display,'Playfair Display'),'Newsreader',serif;font-weight:600;font-size:clamp(28px,3.6vw,46px);line-height:1.08;letter-spacing:-.015em;color:#fff;margin:0;text-wrap:balance">Get the good stuff, monthly</h2>
+          <p style="font-family:'Hanken Grotesk',sans-serif;font-size:clamp(15px,1.6vw,17px);line-height:1.6;color:rgba(255,255,255,.74);margin:14px 0 0;max-width:42ch">New reviews, field results and plain-language guides — once a month, no noise. Prefer to talk? <a href="#" style="color:#7FD8C9;text-decoration:none;font-weight:600">{{ contactEmail }}</a></p>
+        </div>
+        <form onSubmit="{{ onSubmit }}" style="display:flex;flex-wrap:wrap;gap:10px">
+          <input type="email" placeholder="you@email.com" style="flex:1;min-width:200px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.24);border-radius:var(--radius,12px);padding:15px 16px;color:#fff;font-family:'Hanken Grotesk',sans-serif;font-size:16px;outline:none" />
+          <button type="submit" style="background:var(--accent,#0E6E62);color:#fff;font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:16px;padding:15px 24px;border:none;border-radius:var(--radius,12px);cursor:pointer;white-space:nowrap" style-hover="background:color-mix(in srgb, var(--accent,#0E6E62) 80%, #fff)">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer style="background:#211E1A">
+    <div style="max-width:1180px;margin:0 auto;padding:clamp(48px,6vw,80px) clamp(20px,5vw,56px) clamp(28px,3vw,40px)">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:clamp(28px,3vw,48px)">
+        <div style="grid-column:1/-1;max-width:340px;min-width:200px">
+          <span style="font-family:var(--display,'Playfair Display'),'Newsreader',serif;font-weight:700;font-size:clamp(42px,6vw,68px);letter-spacing:-.02em;color:#fff;line-height:1">{{ brandName }}</span>
+          <p style="font-family:'Hanken Grotesk',sans-serif;font-size:14px;line-height:1.6;color:rgba(255,255,255,.62);margin:14px 0 0">The independent exoskeleton catalog and guide — reviews, comparisons and buying advice across every major brand.</p>
+          <div style="display:flex;gap:8px;margin-top:18px">
+            <a href="#" aria-label="LinkedIn" style="display:inline-flex;width:38px;height:38px;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.18);border-radius:9px;color:rgba(255,255,255,.8);text-decoration:none;font-weight:700;font-size:13px" style-hover="border-color:var(--accent,#0E6E62);color:#fff">in</a>
+            <a href="#" aria-label="YouTube" style="display:inline-flex;width:38px;height:38px;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.18);border-radius:9px;color:rgba(255,255,255,.8);text-decoration:none;font-weight:700;font-size:12px" style-hover="border-color:var(--accent,#0E6E62);color:#fff">YT</a>
+            <a href="#" aria-label="X" style="display:inline-flex;width:38px;height:38px;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.18);border-radius:9px;color:rgba(255,255,255,.8);text-decoration:none;font-weight:700;font-size:14px" style-hover="border-color:var(--accent,#0E6E62);color:#fff">X</a>
+          </div>
+        </div>
+        <div>
+          <div style="font-family:'Hanken Grotesk',sans-serif;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#fff;margin-bottom:14px">Segments</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <a href="#" style="text-decoration:none;color:rgba(255,255,255,.65);font-size:15px" style-hover="color:#fff">Pro</a>
+            <a href="#" style="text-decoration:none;color:rgba(255,255,255,.65);font-size:15px" style-hover="color:#fff">Particulier</a>
+            <a href="#" style="text-decoration:none;color:rgba(255,255,255,.65);font-size:15px" style-hover="color:#fff">Santé</a>
+          </div>
+        </div>
+        <div>
+          <div style="font-family:'Hanken Grotesk',sans-serif;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#fff;margin-bottom:14px">Catalog</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <a href="#" style="text-decoration:none;color:rgba(255,255,255,.65);font-size:15px" style-hover="color:#fff">All models</a>
+            <a href="#" style="text-decoration:none;color:rgba(255,255,255,.65);font-size:15px" style-hover="color:#fff">Active exos</a>
+            <a href="#" style="text-decoration:none;color:rgba(255,255,255,.65);font-size:15px" style-hover="color:#fff">Passive exos</a>
+            <a href="#" style="text-decoration:none;color:rgba(255,255,255,.65);font-size:15px" style-hover="color:#fff">Compare models</a>
+          </div>
+        </div>
+        <div>
+          <div style="font-family:'Hanken Grotesk',sans-serif;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#fff;margin-bottom:14px">Journal</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <a href="#" style="text-decoration:none;color:rgba(255,255,255,.65);font-size:15px" style-hover="color:#fff">News</a>
+            <a href="#" style="text-decoration:none;color:rgba(255,255,255,.65);font-size:15px" style-hover="color:#fff">Guides</a>
+            <a href="#" style="text-decoration:none;color:rgba(255,255,255,.65);font-size:15px" style-hover="color:#fff">Contact</a>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-top:clamp(32px,4vw,52px);padding-top:24px;border-top:1px solid rgba(255,255,255,.14)">
+        <span style="font-family:'Hanken Grotesk',sans-serif;font-size:13px;color:rgba(255,255,255,.5)">© 2026 {{ brandName }}. Independent &amp; reader-supported.</span>
+        <div style="display:flex;flex-wrap:wrap;gap:18px">
+          <a href="#" style="text-decoration:none;color:rgba(255,255,255,.5);font-size:13px" style-hover="color:#fff">Privacy</a>
+          <a href="#" style="text-decoration:none;color:rgba(255,255,255,.5);font-size:13px" style-hover="color:#fff">Terms</a>
+          <a href="#" style="text-decoration:none;color:rgba(255,255,255,.5);font-size:13px" style-hover="color:#fff">How we test</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== STYLE REFERENCE ===================== -->
+  <section style="background:#ECE6DB;border-top:1px solid #E0D8CB">
+    <div style="max-width:1180px;margin:0 auto;padding:clamp(48px,7vw,96px) clamp(20px,5vw,56px)">
+      <div style="font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent,#0E6E62);margin-bottom:12px">Style reference</div>
+      <h2 style="font-family:var(--display,'Playfair Display'),'Newsreader',serif;font-weight:600;font-size:clamp(30px,4vw,48px);line-height:1.04;letter-spacing:-.02em;color:#211E1A;margin:0 0 8px">The visual system</h2>
+      <p style="font-family:'Hanken Grotesk',sans-serif;font-size:17px;line-height:1.6;color:#5C564C;margin:0 0 clamp(32px,4vw,52px);max-width:60ch">Palette, type scale and the core components the rest of the site builds on.</p>
+
+      <div style="font-family:'Hanken Grotesk',sans-serif;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#211E1A;margin-bottom:16px">Palette</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-bottom:clamp(40px,5vw,64px)">
+        <div style="background:#fff;border:1px solid #E0D8CB;border-radius:14px;overflow:hidden"><div style="height:72px;background:var(--accent,#0E6E62)"></div><div style="padding:12px"><div style="font-weight:600;font-size:14px;color:#211E1A">Accent</div><div style="font-size:12px;color:#8C857A;font-family:'Newsreader',serif">Deep teal</div></div></div>
+        <div style="background:#fff;border:1px solid #E0D8CB;border-radius:14px;overflow:hidden"><div style="height:72px;background:color-mix(in srgb, var(--accent,#0E6E62) 84%, #000)"></div><div style="padding:12px"><div style="font-weight:600;font-size:14px;color:#211E1A">Accent dark</div><div style="font-size:12px;color:#8C857A;font-family:'Newsreader',serif">hover</div></div></div>
+        <div style="background:#fff;border:1px solid #E0D8CB;border-radius:14px;overflow:hidden"><div style="height:72px;background:color-mix(in srgb, var(--accent,#0E6E62) 12%, #F4F0E9)"></div><div style="padding:12px"><div style="font-weight:600;font-size:14px;color:#211E1A">Accent tint</div><div style="font-size:12px;color:#8C857A;font-family:'Newsreader',serif">surfaces</div></div></div>
+        <div style="background:#fff;border:1px solid #E0D8CB;border-radius:14px;overflow:hidden"><div style="height:72px;background:#211E1A"></div><div style="padding:12px"><div style="font-weight:600;font-size:14px;color:#211E1A">Ink</div><div style="font-size:12px;color:#8C857A;font-family:'Newsreader',serif">#211E1A</div></div></div>
+        <div style="background:#fff;border:1px solid #E0D8CB;border-radius:14px;overflow:hidden"><div style="height:72px;background:#5C564C"></div><div style="padding:12px"><div style="font-weight:600;font-size:14px;color:#211E1A">Ink 2</div><div style="font-size:12px;color:#8C857A;font-family:'Newsreader',serif">#5C564C</div></div></div>
+        <div style="background:#fff;border:1px solid #E0D8CB;border-radius:14px;overflow:hidden"><div style="height:72px;background:#F4F0E9"></div><div style="padding:12px"><div style="font-weight:600;font-size:14px;color:#211E1A">Paper</div><div style="font-size:12px;color:#8C857A;font-family:'Newsreader',serif">#F4F0E9</div></div></div>
+        <div style="background:#fff;border:1px solid #E0D8CB;border-radius:14px;overflow:hidden"><div style="height:72px;background:#FCFAF6;border-bottom:1px solid #E0D8CB"></div><div style="padding:12px"><div style="font-weight:600;font-size:14px;color:#211E1A">Surface</div><div style="font-size:12px;color:#8C857A;font-family:'Newsreader',serif">#FCFAF6</div></div></div>
+        <div style="background:#fff;border:1px solid #E0D8CB;border-radius:14px;overflow:hidden"><div style="height:72px;background:#E7E0D5"></div><div style="padding:12px"><div style="font-weight:600;font-size:14px;color:#211E1A">Border</div><div style="font-size:12px;color:#8C857A;font-family:'Newsreader',serif">#E7E0D5</div></div></div>
+      </div>
+
+      <div style="font-family:'Hanken Grotesk',sans-serif;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#211E1A;margin-bottom:16px">Type scale</div>
+      <div style="background:#fff;border:1px solid #E0D8CB;border-radius:16px;padding:clamp(20px,3vw,36px);margin-bottom:clamp(40px,5vw,64px);display:flex;flex-direction:column;gap:18px">
+        <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:16px;border-bottom:1px solid #EFE9DF;padding-bottom:18px"><span style="width:140px;font-family:'Hanken Grotesk',sans-serif;font-size:12px;color:#8C857A">Display · Playfair</span><span style="font-family:var(--display,'Playfair Display'),'Newsreader',serif;font-weight:600;font-size:46px;letter-spacing:-.02em;color:#211E1A;line-height:1">Fits your <em style="color:var(--accent,#0E6E62)">life</em></span></div>
+        <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:16px;border-bottom:1px solid #EFE9DF;padding-bottom:18px"><span style="width:140px;font-family:'Hanken Grotesk',sans-serif;font-size:12px;color:#8C857A">H2 · Section</span><span style="font-family:'Newsreader',serif;font-weight:500;font-size:34px;letter-spacing:-.02em;color:#211E1A;line-height:1">Tested &amp; ranked</span></div>
+        <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:16px;border-bottom:1px solid #EFE9DF;padding-bottom:18px"><span style="width:140px;font-family:'Hanken Grotesk',sans-serif;font-size:12px;color:#8C857A">H3 · Card title</span><span style="font-family:'Newsreader',serif;font-weight:600;font-size:22px;color:#211E1A;line-height:1">Hilti EXO-S Back Assist</span></div>
+        <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:16px;border-bottom:1px solid #EFE9DF;padding-bottom:18px"><span style="width:140px;font-family:'Hanken Grotesk',sans-serif;font-size:12px;color:#8C857A">Body · Hanken</span><span style="font-family:'Hanken Grotesk',sans-serif;font-size:17px;color:#5C564C;line-height:1.5;max-width:46ch">We test the models that matter, then compare them honestly.</span></div>
+        <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:16px"><span style="width:140px;font-family:'Hanken Grotesk',sans-serif;font-size:12px;color:#8C857A">Eyebrow · Caps</span><span style="font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent,#0E6E62)">Three worlds</span></div>
+      </div>
+
+      <div style="font-family:'Hanken Grotesk',sans-serif;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#211E1A;margin-bottom:16px">Core components</div>
+      <div style="background:#fff;border:1px solid #E0D8CB;border-radius:16px;padding:clamp(20px,3vw,36px)">
+        <div style="font-size:13px;color:#8C857A;margin-bottom:14px;font-family:'Hanken Grotesk',sans-serif">Buttons &amp; tags</div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:28px">
+          <span style="display:inline-flex;align-items:center;gap:8px;background:var(--accent,#0E6E62);color:#fff;font-weight:600;font-size:15px;padding:12px 20px;border-radius:var(--radius,12px)">Primary <span>→</span></span>
+          <span style="display:inline-flex;align-items:center;gap:8px;background:#fff;color:#211E1A;font-weight:600;font-size:15px;padding:12px 20px;border:1px solid #D8CFC0;border-radius:var(--radius,12px)">Secondary</span>
+          <span style="display:inline-flex;align-items:center;gap:8px;background:#fff;color:#211E1A;font-weight:600;font-size:15px;padding:10px 18px;border:1px solid #D8CFC0;border-radius:999px">Segment pill</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;background:rgba(33,30,26,.82);color:#fff;font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px"><span style="color:#FFD66B">★</span> 4.5</span>
+          <span style="display:inline-flex;align-items:center;gap:8px;color:var(--accent,#0E6E62);font-weight:600;font-size:15px">Ghost link <span>→</span></span>
+        </div>
+        <div style="font-size:13px;color:#8C857A;margin-bottom:14px;font-family:'Hanken Grotesk',sans-serif">Cards</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px">
+          <div style="border:1px solid #E0D8CB;border-radius:var(--radius-lg,20px);overflow:hidden;background:#fff">
+            <div style="aspect-ratio:4/3;background:#ECE6DB;position:relative"><span style="position:absolute;top:10px;left:10px;background:#fff;font-size:11px;font-weight:600;padding:4px 9px;border-radius:999px;color:#211E1A">Pro</span><span style="position:absolute;top:10px;right:10px;background:rgba(33,30,26,.82);color:#fff;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px">★ 4.5</span></div>
+            <div style="padding:16px"><div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8C857A;font-weight:600">Hilti</div><div style="font-family:'Newsreader',serif;font-weight:600;font-size:17px;color:#211E1A;margin-top:4px">Review card</div><div style="margin-top:12px;padding-top:10px;border-top:1px solid #EFE9DF;font-family:'Newsreader',serif;font-weight:600;font-size:15px;color:#211E1A">On quote</div></div>
+          </div>
+          <div style="border:1px solid #E0D8CB;border-radius:var(--radius-lg,20px);overflow:hidden;background:#fff;display:flex;align-items:center;gap:14px;padding:14px">
+            <span style="font-family:'Newsreader',serif;font-size:22px;color:#C2B9A8;width:28px;text-align:center;flex:none">02</span>
+            <div style="width:54px;height:54px;border-radius:11px;background:#ECE6DB;flex:none"></div>
+            <div><div style="font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#8C857A;font-weight:600">Hypershell</div><div style="font-family:'Newsreader',serif;font-weight:600;font-size:16px;color:#211E1A">Ranked row</div><div style="font-size:12px;color:var(--accent,#0E6E62);font-weight:700;margin-top:2px">★ 4.2</div></div>
+          </div>
+          <div style="position:relative;border-radius:var(--radius-lg,20px);overflow:hidden;background:#2A2620;min-height:160px;display:flex;align-items:flex-end">
+            <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,24,20,.1),rgba(28,24,20,.85))"></div>
+            <div style="position:relative;padding:16px"><div style="font-size:11px;color:#9FE3D6;font-weight:600;text-transform:uppercase;letter-spacing:.1em">Segment</div><div style="font-family:'Newsreader',serif;font-weight:600;font-size:20px;color:#fff;margin-top:6px">Segment card</div><div style="color:#fff;font-weight:600;font-size:13px;border-bottom:2px solid var(--accent,#0E6E62);display:inline-block;margin-top:10px;padding-bottom:2px">Explore →</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;$preview&quot;: { &quot;width&quot;: 1440, &quot;height&quot;: 1024 },
+  &quot;accentColor&quot;: { &quot;editor&quot;: &quot;color&quot;, &quot;default&quot;: &quot;#0E6E62&quot;, &quot;tsType&quot;: &quot;string&quot; },
+  &quot;headingFont&quot;: { &quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;Playfair Display&quot;, &quot;DM Serif Display&quot;, &quot;Newsreader&quot;], &quot;default&quot;: &quot;Playfair Display&quot;, &quot;tsType&quot;: &quot;string&quot; },
+  &quot;cornerStyle&quot;: { &quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;soft&quot;, &quot;sharp&quot;], &quot;default&quot;: &quot;soft&quot;, &quot;tsType&quot;: &quot;string&quot; },
+  &quot;brandName&quot;: { &quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;EXOVIA&quot;, &quot;tsType&quot;: &quot;string&quot; }
+}">
+class Component extends DCLogic {
+  state = { menuOpen: false, vw: (typeof window !== 'undefined' ? window.innerWidth : 1440) };
+
+  componentDidMount() {
+    this._onResize = () => this.setState({ vw: window.innerWidth });
+    window.addEventListener('resize', this._onResize);
+    this._setupReveal();
+  }
+  componentWillUnmount() {
+    if (this._onResize) window.removeEventListener('resize', this._onResize);
+    if (this._teardownReveal) this._teardownReveal();
+  }
+
+  _setupReveal() {
+    if (typeof window === 'undefined') return;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) return;
+    requestAnimationFrame(() => {
+      const els = Array.from(document.querySelectorAll('[data-reveal]'));
+      if (!els.length) return;
+      const groups = new Map();
+      els.forEach((el) => {
+        const p = el.parentElement;
+        const n = groups.get(p) || 0;
+        el._rd = Math.min(n, 6);
+        groups.set(p, n + 1);
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(26px)';
+        el.style.transition = 'opacity .7s cubic-bezier(.22,.7,.2,1), transform .75s cubic-bezier(.22,.7,.2,1)';
+        el.style.willChange = 'opacity, transform';
+      });
+      const reveal = (el) => {
+        if (el._shown) return;
+        el._shown = true;
+        el.style.transitionDelay = (el._rd * 0.07) + 's';
+        el.style.opacity = '1';
+        el.style.transform = 'none';
+      };
+      const check = () => {
+        const vh = window.innerHeight || 0;
+        for (const el of els) {
+          if (el._shown) continue;
+          const r = el.getBoundingClientRect();
+          if (r.top < vh * 0.9 && r.bottom > 0) reveal(el);
+        }
+      };
+      const onScroll = () => check();
+      window.addEventListener('scroll', onScroll, { passive: true, capture: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      const safety = setTimeout(() => els.forEach(reveal), 2600);
+      this._teardownReveal = () => {
+        window.removeEventListener('scroll', onScroll, { capture: true });
+        window.removeEventListener('resize', onScroll);
+        clearTimeout(safety);
+      };
+      check();
+    });
+  }
+
+  renderVals() {
+    const corner = this.props.cornerStyle ?? 'soft';
+    const radius = corner === 'sharp' ? '4px' : '12px';
+    const radiusLg = corner === 'sharp' ? '6px' : '20px';
+    const accent = this.props.accentColor ?? '#0E6E62';
+    const brandName = this.props.brandName ?? 'EXOVIA';
+    const headingFont = this.props.headingFont ?? 'Playfair Display';
+    const displayFont = "'" + headingFont + "'";
+    const isNarrow = this.state.vw < 860;
+
+    const segments = [
+      { key: 'pro', num: '01', label: 'Pro', tag: 'Workplace & industry', benefit: 'Less fatigue, fewer back and shoulder injuries, more done per shift.', explore: 'Explore Pro', slot: 'seg-pro', photoHint: 'A warehouse or construction worker wearing a back-assist exo' },
+      { key: 'particulier', num: '02', label: 'Particulier', tag: 'Everyday & outdoor', benefit: 'More capability with less effort — on the trail, the slope, at home.', explore: 'Explore Particulier', slot: 'seg-part', photoHint: 'A hiker or older adult using a personal exo outdoors' },
+      { key: 'sante', num: '03', label: 'Santé', tag: 'Medical & rehab', benefit: 'Regain movement and autonomy, supported through every step.', explore: 'Explore Santé', slot: 'seg-sante', photoHint: 'A person in rehab using a gait-assist exo with a therapist' },
+    ];
+
+    const reviews = [
+      { seg: 'Pro', brand: 'Hilti', name: 'EXO-S Back Assist', price: 'On quote', rating: '4.5', slot: 'rev-1' },
+      { seg: 'Particulier', brand: 'Hypershell', name: 'Pro X Hip Exo', price: '$999', rating: '4.2', slot: 'rev-2' },
+      { seg: 'Santé', brand: 'Wandercraft', name: 'Atalante X', price: 'On quote', rating: '4.7', slot: 'rev-3' },
+      { seg: 'Pro', brand: 'Cyberdyne', name: 'HAL Lumbar', price: '$3,400', rating: '4.1', slot: 'rev-4' },
+      { seg: 'Particulier', brand: 'Festool', name: 'ExoActive Shoulder', price: '$3,200', rating: '4.0', slot: 'rev-5' },
+    ];
+    const restReviews = reviews.slice(1).map((r, i) => ({ ...r, rank: String(i + 2).padStart(2, '0') }));
+
+    const compareRows = [
+      { label: 'Type', a: 'Passive', b: 'Active (AI)' },
+      { label: 'Body area', a: 'Lower back', b: 'Hips & legs' },
+      { label: 'Assist', a: 'Up to 25 kg', b: 'Adaptive boost' },
+      { label: 'Weight', a: '2.1 kg', b: '1.8 kg' },
+      { label: 'Best for', a: 'Lifting & bending', b: 'Walking & trails' },
+      { label: 'Price', a: 'On quote', b: '$999' },
+    ];
+
+    const posts = [
+      { cat: 'Guides', title: 'Active vs passive exoskeletons, explained', date: 'May 30, 2026' },
+      { cat: 'Santé', title: 'Funding a rehab exoskeleton in 2026', date: 'May 18, 2026' },
+      { cat: 'News', title: 'German Bionic unveils a lighter Apogee for 2026', date: 'May 4, 2026' },
+    ];
+
+    return {
+      radius, radiusLg, accent, brandName, displayFont,
+      isNarrow, isWide: !isNarrow,
+      menuOpen: this.state.menuOpen,
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      onSubmit: (e) => { e.preventDefault(); },
+      contactEmail: 'hello' + '@' + 'exovia.com',
+      segments, restReviews, compareRows, posts,
+    };
+  }
+}
+</script>
+</body>
+</html>

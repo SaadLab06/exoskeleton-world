@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEO Audit — exoskeletonworld.com — 2026-06-26</title>
+<style>
+  :root{
+    --ink:#0f1419; --mut:#5b6472; --line:#e4e8ee; --bg:#f6f8fb; --card:#fff;
+    --blue:#1E3A8A; --red:#c02626; --orange:#c9690b; --yellow:#b8860b; --green:#1a7a44;
+    --redbg:#fdeaea; --orangebg:#fdf2e4; --yellowbg:#fbf6e3; --greenbg:#e8f6ee; --bluebg:#eef2fb;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;font-size:15px}
+  .wrap{max-width:1080px;margin:0 auto;padding:32px 22px 80px}
+  header.top{background:var(--blue);color:#fff;border-radius:16px;padding:30px 32px;margin-bottom:26px}
+  header.top h1{margin:0 0 6px;font-size:26px;letter-spacing:-.01em}
+  header.top .sub{opacity:.85;font-size:14px}
+  h2{font-size:21px;letter-spacing:-.01em;margin:38px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+  h3{font-size:16.5px;margin:24px 0 8px}
+  p{margin:8px 0}
+  code{font-family:'SFMono-Regular',Consolas,'Liberation Mono',monospace;font-size:12.5px;background:#eef1f5;padding:1px 5px;border-radius:4px;color:#1d2733}
+  pre{background:#0f1722;color:#e6edf3;border-radius:10px;padding:14px 16px;overflow:auto;font-size:12.5px;line-height:1.5}
+  pre code{background:none;color:inherit;padding:0}
+  table{width:100%;border-collapse:collapse;margin:14px 0;background:var(--card);border-radius:10px;overflow:hidden;box-shadow:0 1px 0 var(--line)}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-size:13.5px}
+  th{background:#f0f3f8;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+  tr:last-child td{border-bottom:none}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:14px 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+  .score{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+  .score .n{font-size:30px;font-weight:700;line-height:1}
+  .score .l{font-size:12px;color:var(--mut);margin-top:4px;text-transform:uppercase;letter-spacing:.04em}
+  .big{display:flex;align-items:center;gap:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 26px;margin:6px 0 18px}
+  .big .ring{width:108px;height:108px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;
+    background:conic-gradient(var(--orange) 0 58%, #e9edf3 58% 100%)}
+  .big .ring span{width:84px;height:84px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .big .ring b{font-size:26px;line-height:1}.big .ring i{font-size:11px;color:var(--mut);font-style:normal}
+  .badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;letter-spacing:.02em;white-space:nowrap}
+  .b-crit{background:var(--redbg);color:var(--red)} .b-imp{background:var(--orangebg);color:var(--orange)}
+  .b-min{background:var(--yellowbg);color:var(--yellow)} .b-ok{background:var(--greenbg);color:var(--green)}
+  .fix{background:var(--greenbg);border-left:3px solid var(--green);padding:10px 14px;border-radius:0 8px 8px 0;margin:8px 0}
+  .bad{background:var(--redbg);border-left:3px solid var(--red);padding:10px 14px;border-radius:0 8px 8px 0;margin:8px 0}
+  .muted{color:var(--mut)} ul{margin:8px 0 8px 0;padding-left:20px} li{margin:4px 0}
+  .pill{font-size:11px;background:var(--bluebg);color:var(--blue);padding:2px 8px;border-radius:6px;font-weight:600}
+  .tag{font-size:11px;color:var(--mut)}
+  a{color:var(--blue)}
+  .done{opacity:.85}
+  .kpi{font-weight:700}
+  hr{border:none;border-top:1px solid var(--line);margin:30px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <h1>SEO Audit — exoskeletonworld.com</h1>
+  <div class="sub">Senior technical SEO review · 2026-06-26 · Stack: WordPress + custom EXOVIA theme v1.5.6 + WooCommerce 10.8 · 62 catalog products, 34 brands, 3 segments · Crawl: native wp-sitemap + 24 representative pages (curl/Invoke-WebRequest)</div>
+</header>
+
+<!-- ============ SCORE ============ -->
+<h2 style="border:none;margin-top:0">1 · Global score</h2>
+<div class="big">
+  <div class="ring"><span><b>58</b><i>/ 100</i></span></div>
+  <div>
+    <p style="margin-top:0"><strong>Solid technical foundation, two critical gaps drag the score down.</strong> The infrastructure is genuinely strong post the v1.5.6 deploy (HTTPS/HSTS/Brotli, security headers, clean redirects, clean product slugs). But the site ships <strong>zero structured data</strong> and the <strong>/brand/ archive pages 404</strong>, and product meta-titles are still stale/incorrect on live.</p>
+    <p class="muted" style="margin-bottom:0">Realistic target after the fixes in this report: <strong>82–88/100</strong> within 2 weeks.</p>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="score"><div class="n" style="color:var(--orange)">68</div><div class="l">Technical</div></div>
+  <div class="score"><div class="n" style="color:var(--orange)">55</div><div class="l">On-Page</div></div>
+  <div class="score"><div class="n" style="color:var(--yellow)">58</div><div class="l">Content</div></div>
+  <div class="score"><div class="n" style="color:var(--red)">8</div><div class="l">Schema</div></div>
+  <div class="score"><div class="n" style="color:var(--yellow)">62</div><div class="l">Internal links</div></div>
+  <div class="score"><div class="n" style="color:var(--yellow)">55</div><div class="l">E-E-A-T</div></div>
+</div>
+
+<!-- ============ EXEC SUMMARY ============ -->
+<h2>2 · Executive summary</h2>
+<div class="card">
+<ol>
+<li><strong>Zero structured data on the entire site</strong> — no <code>Organization</code>, <code>WebSite</code>, <code>Product</code>, <code>BreadcrumbList</code> or <code>ItemList</code> JSON-LD on any page. Biggest single SEO opportunity. <span class="badge b-crit">CRITICAL</span></li>
+<li><strong>Brand archive pages return 404</strong> (<code>/brand/dnsys/</code>, <code>/brand/ski/</code>, <code>/brand/exo/</code> …) — yet they are listed in the sitemap. Caused by a taxonomy-slug collision between the theme's <code>brand</code> taxonomy and WooCommerce's <code>product_brand</code>. <span class="badge b-crit">CRITICAL</span></li>
+<li><strong>Product meta-titles are stale/incorrect on live</strong> — e.g. the Ski Mojo page's title says "Marine Mojo", ReWalk shows Polish "Przechodzenie osobiste", Plum has a stray quote. <em>Fix is built &amp; verified, awaiting push.</em> <span class="badge b-crit">CRITICAL</span> <span class="badge b-ok">FIX STAGED</span></li>
+<li><strong>WooCommerce demo content is live &amp; indexable</strong> — <code>/product/daily-moisturiser/</code> ("Lorem ipsum…"), plus indexable <code>/cart/</code>, <code>/checkout/</code>, <code>/my-account/</code> with junk metadata. <span class="badge b-imp">IMPORTANT</span></li>
+<li><strong>The foundation is good.</strong> HTTPS+HSTS, Brotli, correct www/trailing-slash redirects, security headers, hidden software versions, clean product slugs and English taxonomy are all in place after the v1.5.6 deploy. <span class="badge b-ok">HEALTHY</span></li>
+</ol>
+</div>
+
+<!-- ============ PRIORITY TABLE ============ -->
+<h2>3 · Problems by priority</h2>
+
+<h3><span class="badge b-crit">CRITICAL</span> &nbsp;fix immediately</h3>
+<table>
+<tr><th>#</th><th>Problem</th><th>Affected URLs</th><th>Impact</th></tr>
+<tr><td>C1</td><td>No structured data anywhere (0 JSON-LD blocks)</td><td>All 80+ URLs (home, 62 products, archives, article)</td><td>No rich results, weak entity understanding, lost SERP real estate</td></tr>
+<tr><td>C2</td><td><code>/brand/{term}/</code> archives return HTTP 404</td><td>/brand/dnsys/, /brand/ski/, /brand/exo/ (confirmed 404) + all 34 brand URLs in the brand sitemap</td><td>34 sitemap URLs are dead; brand hubs uncrawlable; wasted crawl budget; Gauthier-flagged</td></tr>
+<tr><td>C3</td><td>Stale / wrong product meta-titles &amp; descriptions <span class="badge b-ok">fix staged</span></td><td>/catalog/ski-mojo/, /catalog/marine-mojo/, /catalog/rewalk-personal-6-0/, /catalog/plum/, /catalog/comau-mate-xt/ (+ all 62 once verified)</td><td>Wrong product names in SERP titles, Polish text, duplicate descriptions</td></tr>
+<tr><td>C4</td><td>WooCommerce demo product indexable with Lorem-ipsum</td><td>/product/daily-moisturiser/</td><td>Thin/placeholder page indexed under the brand domain; trust/quality signal</td></tr>
+</table>
+
+<h3><span class="badge b-imp">IMPORTANT</span> &nbsp;within 2 weeks</h3>
+<table>
+<tr><th>#</th><th>Problem</th><th>Affected URLs</th><th>Impact</th></tr>
+<tr><td>I1</td><td>Transactional pages indexable + junk meta descriptions</td><td>/cart/ (desc "…Your cart is currently empty!"), /checkout/ (empty desc), /my-account/ (desc = raw <code>[woocommerce_my_account]</code> shortcode), /shop/</td><td>Low-value/empty pages compete for crawl &amp; index</td></tr>
+<tr><td>I2</td><td>Two <code>&lt;h1&gt;</code> on the About page</td><td>/about/ → "About" appears twice as H1</td><td>Diluted heading signal</td></tr>
+<tr><td>I3</td><td>Author/users sitemap exposes the WP username</td><td>/wp-sitemap-users-1.xml</td><td>Username enumeration (security) + thin author archive indexable</td></tr>
+<tr><td>I4</td><td>WooCommerce taxonomy/sitemap noise on a non-store site</td><td>wp-sitemap-posts-product-1.xml, …taxonomies-product_cat-1.xml, product_brand, product_tag</td><td>Crawl budget + duplicate "brand" surface (cause of C2)</td></tr>
+<tr><td>I5</td><td>Terms page: unescaped entities in title + over-long, raw meta description</td><td>/terms/ → title <code>Terms &amp;#038; Conditions &amp;#8211; Exoskeleton World</code>; desc 206 chars starting "Last updated…"</td><td>Sloppy SERP snippet, truncation</td></tr>
+<tr><td>I6</td><td>Thin meta description</td><td>/privacy-policy/ (69 chars)</td><td>Weak snippet (acceptable for legal, still improvable)</td></tr>
+</table>
+
+<h3><span class="badge b-min">MINOR</span> &nbsp;plan / optimise</h3>
+<table>
+<tr><th>#</th><th>Problem</th><th>Affected URLs</th><th>Impact</th></tr>
+<tr><td>M1</td><td>Encoded non-ASCII slug (Greek π)</td><td>/catalog/vigx-%cf%80-pi/, /catalog/vigx-%cf%80-plus/</td><td>Ugly URL, poor shareability</td></tr>
+<tr><td>M2</td><td>SKU numbers left in slugs</td><td>/catalog/18-basic-exoactive-578031/, /catalog/mafell-095262-bb-01/</td><td>Non-descriptive URL</td></tr>
+<tr><td>M3</td><td>Brand taxonomy fragmentation (34 brands / 62 products)</td><td>/brand/exo/ (Hilti Exo-S?), /brand/angel/ vs /brand/angel-robotics/</td><td>Thin one-product brand hubs, possible mislabels</td></tr>
+<tr><td>M4</td><td>Empty blog / thin Journal</td><td>/journal/ (1 post total)</td><td>No top-of-funnel content; missing informational rankings</td></tr>
+<tr><td>M5</td><td>Homepage meta description 163 chars (slightly long)</td><td>/</td><td>Possible truncation on mobile</td></tr>
+</table>
+
+<!-- ============ DETAIL ============ -->
+<h2>4 · Detail, with exact examples &amp; fixes</h2>
+
+<h3>C1 · No structured data (the biggest win)</h3>
+<p>Every crawled page returned <strong>0</strong> <code>application/ld+json</code> blocks — homepage, all product pages, segment/brand/catalog archives, and the one article. There is no <code>Organization</code>, <code>WebSite</code> (with SearchAction), <code>Product</code>/<code>Review</code>, <code>BreadcrumbList</code> or <code>ItemList</code>.</p>
+<p>The theme already builds the data needed (brand, model, rating, price, pros/cons, FAQ) — it just isn't emitted as JSON-LD. Add the blocks in <code>inc/seo.php</code> (hooked to <code>wp_head</code>). Ready-to-paste schema is in <a href="#schema">section 6</a>.</p>
+<div class="fix"><strong>Fix:</strong> emit <code>Organization</code> + <code>WebSite</code> sitewide; <code>Product</code> + <code>BreadcrumbList</code> on <code>single-exoskeleton.php</code>; <code>ItemList</code> on catalog/segment/brand archives; <code>FAQPage</code> already coded for articles — extend it to product FAQs.</div>
+
+<h3>C2 · Brand archives 404 — taxonomy collision</h3>
+<p>Confirmed live: <code>/brand/dnsys/</code> → <span class="kpi" style="color:var(--red)">HTTP 404</span> (also <code>/brand/ski/</code>, <code>/brand/exo/</code>). These URLs <em>are</em> in <code>wp-sitemap-taxonomies-brand-1.xml</code>, so the sitemap is feeding Google 34 dead URLs.</p>
+<p>Root cause — the REST <code>/wp-json/wp/v2/taxonomies</code> dump shows <strong>two</strong> brand taxonomies registered:</p>
+<pre><code>brand          rest_base=brand          types=exoskeleton   &larr; theme (EXOVIA)
+product_brand  rest_base=product_brand  types=product       &larr; WooCommerce 10.8 native brands</code></pre>
+<p>WooCommerce's native brand feature claims the <code>/brand/</code> URL space (or rewrite rules were never flushed after the theme deploy), so the public <code>/brand/{term}/</code> request no longer resolves to the theme's exoskeleton brand archive → 404. Note <code>/segment/{term}/</code> works fine (no Woo collision), which confirms the diagnosis.</p>
+<div class="fix"><strong>Fix (pick one):</strong>
+<ul>
+<li><strong>Recommended:</strong> disable WooCommerce native brands (it is unused here) <em>and</em> flush permalinks — <code>add_filter('woocommerce_register_taxonomy_product_brand', '__return_false')</code> then visit <em>Settings → Permalinks → Save</em> (or call <code>flush_rewrite_rules()</code> once on theme version bump).</li>
+<li>Or change the theme brand taxonomy rewrite slug so it doesn't collide — but Gauthier referenced <code>/brand/dnsys/</code> URLs, so keeping <code>/brand/</code> is preferable.</li>
+</ul>
+I can implement this in the theme (register a one-time rewrite flush on version change + neutralise the Woo brand taxonomy).</div>
+
+<h3>C3 · Stale / wrong product meta — <span class="badge b-ok">fix built &amp; verified, awaiting push</span></h3>
+<p>Exact live values captured today:</p>
+<table>
+<tr><th>URL</th><th>Live title (wrong)</th><th>Correct title (staged)</th></tr>
+<tr><td>/catalog/ski-mojo/</td><td><code>Marine Mojo Review | Exoskeleton World</code> + desc "Designed for sailors…"</td><td><code>Ski Mojo Review | Exoskeleton World</code></td></tr>
+<tr><td>/catalog/rewalk-personal-6-0/</td><td><code>ReWalk Przechodzenie osobiste 6.0 Review | …</code></td><td><code>ReWalk Personal 6.0 Review | …</code></td></tr>
+<tr><td>/catalog/plum/</td><td><code>Plum " Review | Exoskeleton World</code> (stray quote)</td><td><code>Plum Review | Exoskeleton World</code></td></tr>
+<tr><td>/catalog/comau-mate-xt/</td><td><code>Comau Mate- XT Review | …</code> (extra space)</td><td><code>Comau Mate-XT Review | …</code></td></tr>
+<tr><td>/catalog/marine-mojo/</td><td>desc duplicated with ski-mojo</td><td>unique "Designed for sailors…"</td></tr>
+</table>
+<p class="muted">Cause: the meta-push script matched products by model name, so the two "Mojo" products collapsed. Fixed to match by slug + pointed at the deployed product data. A dry run now generates all 62 correctly (0 mismatches). One approval to push live.</p>
+
+<h3>C4 / I1 · WooCommerce placeholder &amp; transactional pages</h3>
+<div class="bad">
+<code>/product/daily-moisturiser/</code> → title "Daily Moisturiser", H1 <em>"Great things are on the horizon"</em>, meta desc <em>"Lorem ipsum dolor sit amet, consectetur adipiscing elit…"</em>, <code>robots: index, follow</code>, present in sitemap.<br>
+<code>/my-account/</code> → meta description = literal <code>[woocommerce_my_account]</code> shortcode.<br>
+<code>/checkout/</code> → meta description empty.<br>
+<code>/cart/</code> → meta description "You may be interested in… Your cart is currently empty! New in store".
+</div>
+<div class="fix"><strong>Fix:</strong> delete the demo product (and any sample WooCommerce data); set <code>noindex</code> on cart/checkout/my-account (WooCommerce normally does this — verify the SEO layer isn't overriding it); if no store is planned, deactivate WooCommerce entirely and exclude its post types/taxonomies from the sitemap.</div>
+
+<h3>I2 · Duplicate H1 on /about/</h3>
+<p>Live: two <code>&lt;h1&gt;About&lt;/h1&gt;</code> elements on the page. Keep one H1 ("About Exoskeleton World"); demote the second to <code>&lt;h2&gt;</code>.</p>
+
+<h3>I3 · Author sitemap / username exposure</h3>
+<p><code>/wp-sitemap-users-1.xml</code> exposes the author archive (and the login username). Disable the users sitemap and author archives:</p>
+<pre><code>add_filter('wp_sitemaps_add_provider', function($p,$name){ return $name==='users' ? false : $p; },10,2);</code></pre>
+
+<h3>I5 / I6 · Page meta cleanup</h3>
+<ul>
+<li><strong>/terms/</strong> title renders entities: <code>Terms &amp;#038; Conditions &amp;#8211; Exoskeleton World</code> → set a clean custom title "Terms &amp; Conditions | Exoskeleton World" and a crafted 150-char description (currently it's a 206-char raw content excerpt).</li>
+<li><strong>/privacy-policy/</strong> description is 69 chars — expand to ~150, e.g. <em>"How Exoskeleton World collects, uses, stores and protects your personal data, your rights under GDPR, and how to contact us about privacy."</em></li>
+</ul>
+
+<h3>M1 / M2 · Slug hygiene</h3>
+<ul>
+<li><code>/catalog/vigx-%cf%80-pi/</code> → rename slug to <code>vigx-pi</code> (drop the literal π); 301 the old URL.</li>
+<li><code>/catalog/18-basic-exoactive-578031/</code> → <code>festool-exoactive-shoulder</code> (or similar) — strip the SKU.</li>
+</ul>
+
+<!-- ============ QUICK WINS ============ -->
+<h2>5 · Quick wins (&lt; 30 min each)</h2>
+<table>
+<tr><th>Action</th><th>How</th></tr>
+<tr><td>Delete the Lorem-ipsum demo product</td><td>WP Admin → Products → trash "Daily Moisturiser"; confirm /product/daily-moisturiser/ 404s, remove from index via GSC</td></tr>
+<tr><td>Push the corrected product meta (C3)</td><td><code>php .preview/remote-meta.php</code> — already verified; one command</td></tr>
+<tr><td>Fix brand archive 404 (C2)</td><td>Flush permalinks (Settings → Permalinks → Save) + neutralise WooCommerce brands; re-test /brand/dnsys/</td></tr>
+<tr><td>Disable users sitemap (I3)</td><td>Add the <code>wp_sitemaps_add_provider</code> filter to inc/seo.php</td></tr>
+<tr><td>Fix the double H1 on /about/ (I2)</td><td>Edit the About page template/content — second "About" → H2</td></tr>
+<tr><td>Add Organization + WebSite schema (C1, partial)</td><td>Paste the two sitewide blocks below into inc/seo.php — instant rich-result eligibility</td></tr>
+</table>
+
+<!-- ============ SCHEMA ============ -->
+<h2 id="schema">6 · Structured data — ready to paste</h2>
+<p>Emit these from <code>inc/seo.php</code> on <code>wp_head</code>. Values shown for exoskeletonworld.com; the per-product block should be populated from the existing product meta.</p>
+
+<h3>Sitewide — Organization + WebSite (every page)</h3>
+<pre><code>&lt;script type="application/ld+json"&gt;
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"Organization",
+      "@id":"https://exoskeletonworld.com/#org",
+      "name":"Exoskeleton World",
+      "url":"https://exoskeletonworld.com/",
+      "logo":"https://exoskeletonworld.com/wp-content/themes/exovia/assets/logo.svg",
+      "description":"Independent exoskeleton reviews and side-by-side comparisons for work, everyday life and rehabilitation."
+    },
+    {
+      "@type":"WebSite",
+      "@id":"https://exoskeletonworld.com/#website",
+      "url":"https://exoskeletonworld.com/",
+      "name":"Exoskeleton World",
+      "publisher":{"@id":"https://exoskeletonworld.com/#org"},
+      "potentialAction":{
+        "@type":"SearchAction",
+        "target":{"@type":"EntryPoint","urlTemplate":"https://exoskeletonworld.com/?s={search_term_string}"},
+        "query-input":"required name=search_term_string"
+      }
+    }
+  ]
+}
+&lt;/script&gt;</code></pre>
+
+<h3>Product page — Product + BreadcrumbList (single-exoskeleton.php)</h3>
+<pre><code>&lt;script type="application/ld+json"&gt;
+{
+  "@context":"https://schema.org",
+  "@type":"Product",
+  "name":"Ski Mojo",
+  "brand":{"@type":"Brand","name":"Ski"},
+  "image":"https://exoskeletonworld.com/wp-content/uploads/.../exosquelette-ski-mojo.avif",
+  "description":"Independent review of the Ski Mojo passive knee-assist exoskeleton — specs, pros, cons and our verdict.",
+  "category":"Exoskeleton",
+  "review":{
+    "@type":"Review",
+    "reviewRating":{"@type":"Rating","ratingValue":"4.3","bestRating":"5"},
+    "author":{"@type":"Organization","name":"Exoskeleton World"}
+  },
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR","availability":"https://schema.org/InStock","url":"https://exoskeletonworld.com/catalog/ski-mojo/"}
+}
+&lt;/script&gt;
+&lt;script type="application/ld+json"&gt;
+{
+  "@context":"https://schema.org",
+  "@type":"BreadcrumbList",
+  "itemListElement":[
+    {"@type":"ListItem","position":1,"name":"Home","item":"https://exoskeletonworld.com/"},
+    {"@type":"ListItem","position":2,"name":"Catalog","item":"https://exoskeletonworld.com/catalog/"},
+    {"@type":"ListItem","position":3,"name":"Personal","item":"https://exoskeletonworld.com/segment/particulier/"},
+    {"@type":"ListItem","position":4,"name":"Ski Mojo","item":"https://exoskeletonworld.com/catalog/ski-mojo/"}
+  ]
+}
+&lt;/script&gt;</code></pre>
+<p class="muted">For products sold "on quote", drop <code>offers</code> entirely or use <code>"availability":"https://schema.org/PreOrder"</code> — never publish a fake <code>price</code>.</p>
+
+<h3>Catalog / segment / brand archive — ItemList</h3>
+<pre><code>&lt;script type="application/ld+json"&gt;
+{
+  "@context":"https://schema.org",
+  "@type":"ItemList",
+  "itemListElement":[
+    {"@type":"ListItem","position":1,"url":"https://exoskeletonworld.com/catalog/hilti-exo-s/"},
+    {"@type":"ListItem","position":2,"url":"https://exoskeletonworld.com/catalog/hypershell-pro-x/"}
+  ]
+}
+&lt;/script&gt;</code></pre>
+
+<!-- ============ KEYWORDS ============ -->
+<h2>7 · Keyword &amp; content opportunities</h2>
+<h3>20 priority keywords</h3>
+<table>
+<tr><th>#</th><th>Keyword</th><th>Intent</th><th>Est. volume</th><th>Target page</th><th>Action</th></tr>
+<tr><td>1</td><td>exoskeleton reviews</td><td>Informational/comparative</td><td>High</td><td>/ (home)</td><td>Optimise H1/title</td></tr>
+<tr><td>2</td><td>best exoskeleton 2026</td><td>Comparative</td><td>High</td><td>/catalog/ + blog</td><td>Create ranked guide</td></tr>
+<tr><td>3</td><td>industrial exoskeleton</td><td>Commercial</td><td>High</td><td>/segment/pro/</td><td>Optimise + content</td></tr>
+<tr><td>4</td><td>back support exoskeleton</td><td>Commercial</td><td>High</td><td>catalog filter (lower back)</td><td>Landing/section</td></tr>
+<tr><td>5</td><td>exoskeleton for work</td><td>Commercial</td><td>Medium</td><td>/segment/pro/</td><td>Enrich intro</td></tr>
+<tr><td>6</td><td>medical exoskeleton</td><td>Commercial</td><td>High</td><td>/segment/sante/ (Medical)</td><td>Optimise</td></tr>
+<tr><td>7</td><td>rehabilitation exoskeleton</td><td>Commercial</td><td>Medium</td><td>/segment/sante/</td><td>Content</td></tr>
+<tr><td>8</td><td>exoskeleton price / cost</td><td>Transactional</td><td>High</td><td>blog</td><td>Create price guide</td></tr>
+<tr><td>9</td><td>passive vs active exoskeleton</td><td>Informational</td><td>Medium</td><td>blog</td><td>Create article (draft exists)</td></tr>
+<tr><td>10</td><td>hiking exoskeleton</td><td>Commercial</td><td>Medium</td><td>/segment/particulier/ (Personal)</td><td>Content</td></tr>
+<tr><td>11</td><td>exoskeleton for lifting</td><td>Commercial</td><td>Medium</td><td>/segment/pro/</td><td>Section</td></tr>
+<tr><td>12</td><td>lower back exoskeleton</td><td>Commercial</td><td>Medium</td><td>catalog</td><td>Filtered landing</td></tr>
+<tr><td>13</td><td>exoskeleton for elderly</td><td>Commercial</td><td>Medium</td><td>/segment/particulier/</td><td>Content</td></tr>
+<tr><td>14</td><td>how does an exoskeleton work</td><td>Informational</td><td>High</td><td>blog</td><td>Create explainer</td></tr>
+<tr><td>15</td><td>exoskeleton for construction</td><td>Commercial</td><td>Medium</td><td>/segment/pro/</td><td>Article</td></tr>
+<tr><td>16</td><td>wearable robot</td><td>Informational</td><td>Medium</td><td>blog</td><td>Create</td></tr>
+<tr><td>17</td><td>Hypershell exoskeleton</td><td>Brand</td><td>Medium</td><td>/brand/hypershell/ (fix 404 first)</td><td>Enable + optimise</td></tr>
+<tr><td>18</td><td>exoskeleton suit</td><td>Informational</td><td>High</td><td>/catalog/</td><td>Optimise intro</td></tr>
+<tr><td>19</td><td>exoskeleton comparison</td><td>Comparative</td><td>Medium</td><td>/catalog/ + compare tool</td><td>Promote compare feature</td></tr>
+<tr><td>20</td><td>are exoskeletons worth it</td><td>Informational</td><td>Medium</td><td>blog</td><td>Create</td></tr>
+</table>
+
+<h3>10 articles to create (Journal)</h3>
+<ol>
+<li><strong>Active vs Passive Exoskeletons: Which Do You Need?</strong> — kw: passive vs active exoskeleton (informational)</li>
+<li><strong>The 7 Best Back-Support Exoskeletons for Industrial Work (2026)</strong> — kw: back support exoskeleton (comparative)</li>
+<li><strong>How Much Does an Exoskeleton Cost? 2026 Price Guide</strong> — kw: exoskeleton price (transactional)</li>
+<li><strong>Exoskeletons for Construction: Cutting Injury Risk on Site</strong> — kw: exoskeleton for construction (commercial)</li>
+<li><strong>Best Exoskeletons for Hiking &amp; the Outdoors (2026)</strong> — kw: hiking exoskeleton (commercial)</li>
+<li><strong>Medical Exoskeletons: How Rehabilitation Robotics Restore Movement</strong> — kw: rehabilitation exoskeleton (informational)</li>
+<li><strong>How Does an Exoskeleton Work? The Tech Explained</strong> — kw: how does an exoskeleton work (informational)</li>
+<li><strong>Exoskeletons for Warehouse &amp; Logistics Workers</strong> — kw: exoskeleton for lifting (commercial)</li>
+<li><strong>Hypershell vs Dnsys: Consumer Exoskeleton Showdown</strong> — kw: Hypershell exoskeleton (comparative)</li>
+<li><strong>Are Exoskeletons Worth It? Real-World Results &amp; ROI</strong> — kw: are exoskeletons worth it (informational)</li>
+</ol>
+
+<h3>FAQ to add (uses the FAQPage schema already coded)</h3>
+<ul>
+<li><strong>Product pages:</strong> "How much does the {model} cost?", "Is the {model} active or passive?", "What body area does the {model} support?", "How heavy is the {model}?"</li>
+<li><strong>/segment/pro/:</strong> "Do industrial exoskeletons reduce back injuries?", "Active or passive for warehouse work?"</li>
+<li><strong>/catalog/:</strong> "How do I choose an exoskeleton?", "What's the difference between work, personal and medical exos?"</li>
+</ul>
+
+<!-- ============ PLAN ============ -->
+<h2>8 · 30-day action plan</h2>
+<table>
+<tr><th>Week</th><th>Focus</th><th>Tasks</th></tr>
+<tr><td>Week 1</td><td>Stop the bleeding</td><td>Push corrected meta (C3); fix /brand/ 404 (C2) + re-test all 34; delete demo product (C4); noindex cart/checkout/my-account (I1); disable users sitemap (I3)</td></tr>
+<tr><td>Week 2</td><td>Schema</td><td>Add Organization + WebSite sitewide; Product + BreadcrumbList on product pages; ItemList on archives; validate in Google Rich Results Test</td></tr>
+<tr><td>Week 3</td><td>On-page polish + slugs</td><td>Fix About double-H1 (I2); clean Terms/Privacy meta (I5/I6); rename π &amp; SKU slugs with 301s (M1/M2); review brand fragmentation (M3)</td></tr>
+<tr><td>Week 4</td><td>Content engine</td><td>Publish first 3 Journal articles (passive-vs-active, price guide, back-support roundup); add product &amp; segment FAQs; add author display name + bio (E-E-A-T)</td></tr>
+</table>
+
+<!-- ============ APPENDIX ============ -->
+<h2>9 · Appendix — raw data</h2>
+
+<h3>Redirect / canonicalisation tests <span class="badge b-ok">all correct</span></h3>
+<pre><code>http://exoskeletonworld.com/         301 -> https://exoskeletonworld.com/
+http://www.exoskeletonworld.com/     301 -> https://www.exoskeletonworld.com/
+https://www.exoskeletonworld.com/    301 -> https://exoskeletonworld.com/   (www -> non-www)
+https://…/catalog/plum (no slash)    301 -> https://…/catalog/plum/         (trailing slash)</code></pre>
+
+<h3>Key response headers (homepage) <span class="badge b-ok">healthy</span></h3>
+<pre><code>Strict-Transport-Security : max-age=15552000; includeSubDomains      [OK]
+Content-Encoding          : br  (Brotli negotiated)                  [OK]
+Vary                      : Accept-Encoding                          [OK]
+X-Frame-Options           : SAMEORIGIN                               [OK, added v1.5.6]
+X-Content-Type-Options    : nosniff                                  [OK, added v1.5.6]
+Referrer-Policy           : strict-origin-when-cross-origin          [OK, added v1.5.6]
+X-Powered-By              : (absent — version hidden)                [OK]
+&lt;meta generator&gt;          : 0 tags (WP/Woo/Elementor hidden)         [OK, added v1.5.6]
+&lt;html lang&gt;               : en                                       [OK]</code></pre>
+
+<h3>robots.txt</h3>
+<pre><code>User-agent: *
+Disallow: /wp-content/uploads/wc-logs/
+Disallow: /wp-content/uploads/woocommerce_transient_files/
+Disallow: /wp-content/uploads/woocommerce_uploads/
+Disallow: /*?add-to-cart=
+Disallow: /*?*add-to-cart=
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+Sitemap: https://exoskeletonworld.com/wp-sitemap.xml</code></pre>
+
+<h3>Sitemap inventory (wp-sitemap.xml)</h3>
+<table>
+<tr><th>Child sitemap</th><th>URLs</th><th>Note</th></tr>
+<tr><td>posts-exoskeleton-1</td><td>62</td><td>Catalog — good, clean slugs</td></tr>
+<tr><td>posts-page-1</td><td>12</td><td>Includes shop/cart/checkout/my-account (should be excluded)</td></tr>
+<tr><td>posts-post-1</td><td>1</td><td>Blog nearly empty</td></tr>
+<tr><td>posts-product-1</td><td>1</td><td>WooCommerce demo product (delete)</td></tr>
+<tr><td>taxonomies-brand-1</td><td>34</td><td><strong>All 404 on live (C2)</strong></td></tr>
+<tr><td>taxonomies-segment-1</td><td>3</td><td>Work / 200 OK</td></tr>
+<tr><td>taxonomies-category-1</td><td>1</td><td>Blog category</td></tr>
+<tr><td>taxonomies-product_cat-1</td><td>1</td><td>WooCommerce noise</td></tr>
+<tr><td>users-1</td><td>1</td><td>Username exposure (I3)</td></tr>
+</table>
+
+<h3>Per-page snapshot (selected)</h3>
+<table>
+<tr><th>URL</th><th>Title (len)</th><th>Desc len</th><th>H1</th><th>Schema</th><th>Robots</th></tr>
+<tr><td>/</td><td>Exoskeleton World - Reviews, Comparisons &amp; Buying Guides (56)</td><td>163</td><td>1</td><td>0</td><td>index</td></tr>
+<tr><td>/catalog/</td><td>(63)</td><td>157</td><td>1</td><td>0</td><td>index</td></tr>
+<tr><td>/catalog/ski-mojo/</td><td>Marine Mojo Review… (38) ⚠</td><td>166 ⚠</td><td>1 (Ski Mojo)</td><td>0</td><td>index</td></tr>
+<tr><td>/catalog/rewalk-personal-6-0/</td><td>ReWalk Przechodzenie… (60) ⚠</td><td>157</td><td>1</td><td>0</td><td>index</td></tr>
+<tr><td>/catalog/plum/</td><td>Plum " Review… (33) ⚠</td><td>167</td><td>1</td><td>0</td><td>index</td></tr>
+<tr><td>/about/</td><td>About Exoskeleton World… (57)</td><td>153</td><td>2 ⚠</td><td>0</td><td>index</td></tr>
+<tr><td>/privacy-policy/</td><td>Privacy Policy… (34)</td><td>69 ⚠</td><td>1</td><td>0</td><td>index</td></tr>
+<tr><td>/terms/</td><td>Terms &amp;#038; Conditions… (49) ⚠</td><td>206 ⚠</td><td>1</td><td>0</td><td>index</td></tr>
+<tr><td>/how-we-test/</td><td>How We Test Exoskeletons… (44)</td><td>140</td><td>1</td><td>0</td><td>index</td></tr>
+<tr><td>/product/daily-moisturiser/</td><td>Daily Moisturiser… (43) ⚠</td><td>220 (Lorem) ⚠</td><td>1 (placeholder)</td><td>0</td><td>index ⚠</td></tr>
+<tr><td>/cart/ /checkout/ /my-account/</td><td>—</td><td>junk/empty ⚠</td><td>1</td><td>0</td><td>index ⚠</td></tr>
+<tr><td>/brand/dnsys/</td><td colspan="5"><strong style="color:var(--red)">HTTP 404</strong></td></tr>
+</table>
+
+<h3>Page content depth (static pages — real content, OK)</h3>
+<pre><code>/privacy-policy/  5,184 chars   [OK, real GDPR policy]
+/how-we-test/     3,748 chars   [OK, real methodology]
+/terms/           full legal text present   [OK]</code></pre>
+
+<hr>
+<p class="muted" style="font-size:12.5px">Audit generated 2026-06-26. Method: native wp-sitemap discovery + curl/Invoke-WebRequest crawl of 24 representative URLs across every template type, REST taxonomy/term inspection, header &amp; redirect probes. Items marked “fix staged / added v1.5.6” were corrected during this work session and are either live or one command from live.</p>
+
+</div>
+</body>
+</html>

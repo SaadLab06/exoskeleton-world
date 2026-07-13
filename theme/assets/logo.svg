@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" viewBox="0 0 42 42" fill="none" role="img" aria-label="Exoskeleton World">
+  <rect width="42" height="42" rx="12" fill="#1E3A8A"/>
+  <path d="M14 30V16M28 30V16" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M13 22l8-7 8 7" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M13 28l8-7 8 7" stroke="#9DB4E8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
